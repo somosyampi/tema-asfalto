@@ -773,6 +773,7 @@
     "id": "card_rating",
     "type": "boolean",
     "label": "Nota das avaliações",
+    "help": "Nos produtos que têm avaliações.",
     "default": true,
     "group": "Card de produto"
   },
@@ -788,7 +789,7 @@
     "id": "product_gallery",
     "type": "select",
     "label": "Fotos",
-    "help": "A grade mostra todas as fotos de uma vez no computador, e cada uma amplia ao clicar; no celular, as fotos seguem com miniaturas.",
+    "help": "A grade só aparece no computador, em produtos sem fotos por variação. Nos outros casos, ficam as miniaturas ao lado, que trocam as fotos da variação escolhida.",
     "options": [
       {
         "value": "side",
@@ -829,7 +830,7 @@
     "id": "listing_filters",
     "type": "select",
     "label": "Filtros",
-    "help": "Nas categorias, coleções, promoções e na busca. No celular, os filtros abrem sempre num painel.",
+    "help": "Nas categorias, coleções, promoções e buscas que têm filtros. No celular, os filtros abrem sempre num painel.",
     "options": [
       {
         "value": "drawer",

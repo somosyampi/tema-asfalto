@@ -24,6 +24,7 @@
       "id": "show_ratings",
       "type": "boolean",
       "label": "Nota das avaliações",
+      "help": "Nos produtos que têm avaliações.",
       "group": "Informações",
       "default": true
     },
@@ -86,6 +87,7 @@
       "id": "show_kits",
       "type": "boolean",
       "label": "Kits",
+      "help": "Nos produtos que fazem parte de um kit.",
       "group": "Conteúdo",
       "default": true
     },
@@ -93,6 +95,7 @@
       "id": "show_video",
       "type": "boolean",
       "label": "Vídeo do produto",
+      "help": "Nos produtos com vídeo cadastrado.",
       "group": "Conteúdo",
       "default": true
     },
@@ -107,6 +110,7 @@
       "id": "show_specifications",
       "type": "boolean",
       "label": "Detalhes",
+      "help": "Nos produtos com especificações cadastradas.",
       "group": "Conteúdo",
       "default": true
     },

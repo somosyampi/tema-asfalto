@@ -105,7 +105,7 @@
       "id": "show_description",
       "type": "boolean",
       "label": "Descrição da categoria ou coleção",
-      "help": "No fim da primeira página.",
+      "help": "Quando a categoria ou a coleção tem descrição, no fim da primeira página.",
       "group": "Descrição",
       "default": true
     }

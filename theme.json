@@ -1,6 +1,6 @@
 {
   "name": "Asfalto",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "model": 2,
   "hosts": {
     "frame": [
@@ -23,7 +23,7 @@
       "Leve e rápido: JavaScript só onde o HTML não resolve"
     ],
     "changes": [
-      "Primeira versão do tema."
+      "As opções que só fazem efeito em certas condições agora dizem quando, como a grade de fotos da página de produto e a nota das avaliações."
     ],
     "demo": "https://tema-asfalto.yampi-store.com",
     "images": [

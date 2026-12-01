@@ -11,6 +11,7 @@
       "id": "promotions",
       "type": "boolean",
       "label": "Promoções no menu",
+      "help": "Quando a loja tem promoções ativas.",
       "group": "Menu",
       "default": true
     },

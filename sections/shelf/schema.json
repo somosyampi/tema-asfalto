@@ -33,6 +33,7 @@
       "id": "limit",
       "type": "number",
       "label": "Quantos produtos",
+      "help": "Até o total de produtos da coleção.",
       "min": 2,
       "max": 12,
       "step": 1,
