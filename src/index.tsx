@@ -4,9 +4,21 @@ import fonts from '../styles/fonts.css'
 import theme from '../styles/theme.css'
 import { Page, PageSections } from './page'
 
-const css = fonts + theme
+// O CSS vai embutido em cada página, então sai sem comentários nem indentação.
+const css = (fonts + theme).replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n\s*/g, '')
 
-const PRELOAD = '</_yampi/tema/fonts/78eb2d37ccba2007-s.p.00r2o6pv87vbs.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin'
+const FONTS: Record<string, string> = {
+  Anton: '/_yampi/tema/fonts/anton-latin.23aab0b269.woff2',
+  'Space Grotesk': '/_yampi/tema/fonts/space-grotesk-latin.a0d054c4af.woff2',
+  Unbounded: '/_yampi/tema/fonts/unbounded-latin.d7f07f8a30.woff2',
+}
+
+// Só as fontes que a loja escolheu: pré-carregar uma que a página não usa gasta banda à toa.
+const preload = (settings: Model['settings']) =>
+  Object.entries(FONTS)
+    .filter(([family]) => [settings.font_display, settings.font_text].some((value) => String(value ?? '').includes(`"${family}"`)))
+    .map(([, url]) => `<${url}>; rel=preload; as=font; type="font/woff2"; crossorigin`)
+    .join(', ')
 
 export default {
   async fetch(request) {
@@ -16,7 +28,9 @@ export default {
 
     const model = await request.json<Model>()
     if (pathname === '/render-section') return new Response(await renderToReadableStream(<PageSections model={model} />), { headers: { 'content-type': 'text/html; charset=utf-8' } })
-    const stream = await renderToReadableStream(<Page model={model} />)
-    return new Response(stream, { headers: { 'content-type': 'text/html; charset=utf-8', link: PRELOAD } })
+    const headers = new Headers({ 'content-type': 'text/html; charset=utf-8' })
+    const link = preload(model.settings)
+    if (link) headers.set('link', link)
+    return new Response(await renderToReadableStream(<Page model={model} />), { headers })
   },
 } satisfies ExportedHandler
