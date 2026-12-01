@@ -1262,7 +1262,6 @@ body:not(:has(.home)) .notice[data-only-home] {
   display: block;
 }
 
-.hero .lead,
 .hero-lead {
   max-width: 44ch;
   font-size: clamp(16px, 1.4vw, 20px);
@@ -1885,10 +1884,6 @@ body:not(:has(.home)) .notice[data-only-home] {
   display: grid;
   justify-items: start;
   gap: 20px;
-}
-
-.text[data-narrow] {
-  max-width: none;
 }
 
 .text[data-narrow] > * {
