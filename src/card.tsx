@@ -6,6 +6,7 @@ import { QuickBuy } from '@yampi/store-components/quick-buy'
 import { Rating } from '@yampi/store-components/rating'
 import type { Values } from '@yampi/storefront-core/theme'
 import type { CSSProperties } from 'react'
+import { EXAMPLE_IMAGE, Hint } from './shared'
 import Image from './shims/image'
 import Link from './shims/link'
 
@@ -62,5 +63,24 @@ export function Grid({ products, options, eager = 0, columns, className = 'grid'
         <Card key={product.id} product={product} options={options} eager={index < eager} />
       ))}
     </ul>
+  )
+}
+
+export function CardExamples({ count, hint }: { count: number; hint: string }) {
+  return (
+    <>
+      <ul className="grid" data-style="block">
+        {Array.from({ length: count }, (_, index) => (
+          <li key={index} className="card">
+            <div className="card-media">
+              <img className="example" src={EXAMPLE_IMAGE} alt="" />
+            </div>
+            <span className="card-name">Produto de exemplo</span>
+            <p className="price">R$ 199,90</p>
+          </li>
+        ))}
+      </ul>
+      <Hint>{hint}</Hint>
+    </>
   )
 }

@@ -1,9 +1,8 @@
 import type { Banner } from '@yampi/store-components/lib/home'
 import type { CardProduct } from '@yampi/store-components/lib/types'
 import type { CSSProperties } from 'react'
-import { Grid, cardOptions } from '../../src/card'
+import { CardExamples, Grid, cardOptions } from '../../src/card'
 import { action, Art, Buttons, exampleBanner, frame, Head, Linked, type Props } from '../../src/shared'
-import { Example } from '../shelf'
 
 export default function Featured({ settings, store, model, preview }: Props) {
   const products = settings.products as CardProduct[]
@@ -22,7 +21,7 @@ export default function Featured({ settings, store, model, preview }: Props) {
       <div className="featured-body">
         <Head eyebrow={settings.eyebrow} title={settings.title} />
         {settings.text && <p className="lead">{settings.text}</p>}
-        {products.length ? <Grid products={products} options={options} /> : <Example count={2} hint="Escolha os produtos em destaque." />}
+        {products.length ? <Grid products={products} options={options} /> : <CardExamples count={2} hint="Escolha os produtos em destaque." />}
         <Buttons primary={action(settings.cta_label, settings.cta_link, store.base_url)} />
       </div>
     </section>

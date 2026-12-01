@@ -1,26 +1,7 @@
 import type { CollectionValue } from '@yampi/storefront-core/model'
 import type { CSSProperties } from 'react'
-import { Grid, cardOptions } from '../../src/card'
-import { EXAMPLE_IMAGE, frame, Head, Hint, type Props } from '../../src/shared'
-
-export function Example({ count, hint }: { count: number; hint: string }) {
-  return (
-    <>
-      <ul className="grid" data-style="block">
-        {Array.from({ length: count }, (_, index) => (
-          <li key={index} className="card">
-            <div className="card-media">
-              <img className="example" src={EXAMPLE_IMAGE} alt="" />
-            </div>
-            <span className="card-name">Produto de exemplo</span>
-            <p className="price">R$ 199,90</p>
-          </li>
-        ))}
-      </ul>
-      <Hint>{hint}</Hint>
-    </>
-  )
-}
+import { CardExamples, Grid, cardOptions } from '../../src/card'
+import { frame, Head, type Props } from '../../src/shared'
 
 export default function Shelf({ settings, model, preview }: Props) {
   const collection = settings.collection as CollectionValue | null
@@ -40,7 +21,7 @@ export default function Shelf({ settings, model, preview }: Props) {
       {products.length ? (
         <Grid products={products} options={options} className={slider ? 'grid rail' : 'grid'} />
       ) : (
-        <Example count={Math.min(settings.columns, 4)} hint="Escolha uma coleção para mostrar os produtos dela." />
+        <CardExamples count={Math.min(settings.columns, 4)} hint="Escolha uma coleção para mostrar os produtos dela." />
       )}
     </section>
   )

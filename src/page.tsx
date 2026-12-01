@@ -1,5 +1,6 @@
 import { CartProvider } from '@yampi/store-components/cart'
 import { CookieNotice } from '@yampi/store-components/cookie-notice'
+import type { RichText } from '@yampi/store-components/lib/rich-text'
 import type { Model, SectionModel } from '@yampi/storefront-core/model'
 import { sections as registry } from '@yampi/storefront-core/sections'
 import type { GroupKind, Values } from '@yampi/storefront-core/theme'
@@ -10,7 +11,7 @@ const cartOptions = (settings: Values) => ({
   variant: settings.cart_layout as string,
   savings: { items: settings.cart_item_savings === true, total: settings.cart_savings === true },
   empty: {
-    text: settings.cart_empty_text as never,
+    text: settings.cart_empty_text as RichText,
     action: settings.cart_empty_button ? { label: settings.cart_empty_button as string, href: (settings.cart_empty_link as string | null) || '/' } : undefined,
   },
 })

@@ -1,10 +1,9 @@
 import { Price } from '@yampi/store-components/price'
 import type { CollectionValue } from '@yampi/storefront-core/model'
-import { Card, cardOptions } from '../../src/card'
+import { Card, CardExamples, cardOptions } from '../../src/card'
 import { frame, Head, pad, type Props } from '../../src/shared'
 import Image from '../../src/shims/image'
 import Link from '../../src/shims/link'
-import { Example } from '../shelf'
 
 export default function Ranking({ settings, model, preview }: Props) {
   const collection = settings.collection as CollectionValue | null
@@ -18,7 +17,7 @@ export default function Ranking({ settings, model, preview }: Props) {
     <section {...frame(settings, 'ranking')} data-layout={settings.layout}>
       <Head eyebrow={settings.eyebrow} title={settings.title || collection?.name} link={link} />
       {!products.length ? (
-        <Example count={4} hint="Escolha a coleção dos mais vendidos: a ordem dela é a do ranking." />
+        <CardExamples count={4} hint="Escolha a coleção dos mais vendidos: a ordem dela é a do ranking." />
       ) : list ? (
         <ol className="chart">
           {products.map((product, index) => (
