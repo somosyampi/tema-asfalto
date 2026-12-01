@@ -9,5 +9,48 @@
     "img": [
       "https://i.ytimg.com"
     ]
+  },
+  "catalog": {
+    "description": "Tema de streetwear para moda jovem, sneakers e lançamentos. Tipografia condensada, acento ácido e seções feitas para drops: contagem regressiva, faixas em movimento, lookbook e ranking dos mais vendidos. Três estilos prontos e personalização de ponta a ponta.",
+    "highlights": [
+      "Feito para streetwear, sneakers e lançamentos",
+      "Drop com contagem regressiva até a hora do lançamento",
+      "Faixas de texto em movimento, com pausa e sem movimento para quem pede",
+      "Lookbook em mosaico e ranking numerado dos mais vendidos",
+      "Três estilos prontos: Ácido, Concreto e Neon",
+      "Cores, fontes, botões, cards e cabeçalho ajustáveis no editor",
+      "Cards com segunda foto, selos de novidade e compra rápida",
+      "Leve e rápido: JavaScript só onde o HTML não resolve"
+    ],
+    "changes": [
+      "Primeira versão do tema."
+    ],
+    "demo": "https://tema-asfalto.yampi-store.com",
+    "images": [
+      {
+        "src": "catalogo/inicio-computador.webp",
+        "alt": "Página inicial no computador, com o banner do drop em amarelo ácido"
+      },
+      {
+        "src": "catalogo/inicio-celular.webp",
+        "alt": "Página inicial no celular"
+      },
+      {
+        "src": "catalogo/produto-computador.webp",
+        "alt": "Página de produto no computador, com a grade de numeração"
+      },
+      {
+        "src": "catalogo/produto-celular.webp",
+        "alt": "Página de produto no celular"
+      },
+      {
+        "src": "catalogo/categoria-computador.webp",
+        "alt": "Categoria Bolsas no computador, com atalhos e ordenação"
+      },
+      {
+        "src": "catalogo/categoria-celular.webp",
+        "alt": "Categoria Bolsas no celular"
+      }
+    ]
   }
 }
