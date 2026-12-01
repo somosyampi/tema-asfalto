@@ -1,0 +1,162 @@
+{
+  "name": "Produtos em destaque",
+  "icon": "image-banner-marketing",
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "search",
+    "page"
+  ],
+  "settings": [
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo",
+      "group": "Textos",
+      "default": "Seleção"
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Título",
+      "group": "Textos",
+      "default": "Em destaque"
+    },
+    {
+      "id": "text",
+      "type": "textarea",
+      "label": "Texto",
+      "group": "Textos",
+      "default": "As peças que estão saindo mais rápido nesta semana."
+    },
+    {
+      "id": "products",
+      "type": "products",
+      "label": "Produtos",
+      "max": 8
+    },
+    {
+      "id": "banners",
+      "type": "banners",
+      "label": "Imagem ao lado",
+      "max": 1
+    },
+    {
+      "id": "flip",
+      "type": "boolean",
+      "label": "Imagem à direita",
+      "group": "Layout",
+      "default": false
+    },
+    {
+      "id": "columns",
+      "type": "number",
+      "label": "Produtos por linha no computador",
+      "group": "Layout",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "id": "badge",
+      "type": "text",
+      "label": "Selo nos produtos",
+      "help": "Aparece em todos os produtos desta seção.",
+      "default": ""
+    },
+    {
+      "id": "cta_label",
+      "type": "text",
+      "label": "Botão: texto",
+      "help": "Vazio, o botão não aparece.",
+      "group": "Botões",
+      "default": "Ver todos"
+    },
+    {
+      "id": "cta_link",
+      "type": "url",
+      "label": "Botão: link",
+      "group": "Botões",
+      "default": "/"
+    },
+    {
+      "id": "tone",
+      "type": "select",
+      "label": "Cores",
+      "help": "Acento e invertidas usam as cores do tema; personalizadas, as duas abaixo.",
+      "group": "Cores",
+      "options": [
+        {
+          "value": "default",
+          "label": "As da página"
+        },
+        {
+          "value": "surface",
+          "label": "Superfície"
+        },
+        {
+          "value": "accent",
+          "label": "Acento"
+        },
+        {
+          "value": "invert",
+          "label": "Invertidas"
+        },
+        {
+          "value": "custom",
+          "label": "Personalizadas"
+        }
+      ],
+      "default": "default",
+      "display": "dropdown"
+    },
+    {
+      "id": "background_color",
+      "type": "color",
+      "label": "Fundo",
+      "group": "Cores",
+      "visible_if": {
+        "tone": "custom"
+      },
+      "default": "#0b0b0b"
+    },
+    {
+      "id": "text_color",
+      "type": "color",
+      "label": "Texto",
+      "group": "Cores",
+      "visible_if": {
+        "tone": "custom"
+      },
+      "default": "#ffffff"
+    },
+    {
+      "id": "spacing",
+      "type": "select",
+      "label": "Espaço em volta",
+      "group": "Layout",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "normal",
+      "display": "buttons"
+    }
+  ]
+}

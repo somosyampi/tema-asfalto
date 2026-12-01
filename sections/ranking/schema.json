@@ -1,0 +1,147 @@
+{
+  "name": "Mais vendidos",
+  "icon": "stars",
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "search",
+    "page"
+  ],
+  "settings": [
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo",
+      "group": "Textos",
+      "default": "Top da semana"
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Título",
+      "help": "Vazio, vale o nome da coleção.",
+      "group": "Textos",
+      "default": "Mais vendidos"
+    },
+    {
+      "id": "collection",
+      "type": "collection",
+      "label": "Coleção",
+      "help": "Os produtos aparecem na ordem da coleção: o primeiro é o número 1.",
+      "products": 10
+    },
+    {
+      "id": "limit",
+      "type": "number",
+      "label": "Quantos produtos",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "id": "layout",
+      "type": "select",
+      "label": "Formato",
+      "group": "Layout",
+      "options": [
+        {
+          "value": "cards",
+          "label": "Cards"
+        },
+        {
+          "value": "list",
+          "label": "Lista"
+        }
+      ],
+      "default": "cards",
+      "display": "buttons"
+    },
+    {
+      "id": "link_label",
+      "type": "text",
+      "label": "Texto do link da coleção",
+      "help": "Vazio, o link não aparece.",
+      "group": "Textos",
+      "default": "Ver ranking completo"
+    },
+    {
+      "id": "tone",
+      "type": "select",
+      "label": "Cores",
+      "help": "Acento e invertidas usam as cores do tema; personalizadas, as duas abaixo.",
+      "group": "Cores",
+      "options": [
+        {
+          "value": "default",
+          "label": "As da página"
+        },
+        {
+          "value": "surface",
+          "label": "Superfície"
+        },
+        {
+          "value": "accent",
+          "label": "Acento"
+        },
+        {
+          "value": "invert",
+          "label": "Invertidas"
+        },
+        {
+          "value": "custom",
+          "label": "Personalizadas"
+        }
+      ],
+      "default": "default",
+      "display": "dropdown"
+    },
+    {
+      "id": "background_color",
+      "type": "color",
+      "label": "Fundo",
+      "group": "Cores",
+      "visible_if": {
+        "tone": "custom"
+      },
+      "default": "#0b0b0b"
+    },
+    {
+      "id": "text_color",
+      "type": "color",
+      "label": "Texto",
+      "group": "Cores",
+      "visible_if": {
+        "tone": "custom"
+      },
+      "default": "#ffffff"
+    },
+    {
+      "id": "spacing",
+      "type": "select",
+      "label": "Espaço em volta",
+      "group": "Layout",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "normal",
+      "display": "buttons"
+    }
+  ]
+}

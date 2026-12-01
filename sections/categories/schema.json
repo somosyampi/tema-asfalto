@@ -10,15 +10,24 @@
   ],
   "settings": [
     {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo",
+      "group": "Textos",
+      "default": "Navegue"
+    },
+    {
       "id": "title",
       "type": "text",
       "label": "Título",
+      "group": "Textos",
       "default": "Compre por categoria"
     },
     {
       "id": "items",
       "type": "list",
       "label": "Categorias",
+      "help": "Vazio, aparecem as categorias principais da loja.",
       "max": 12,
       "fields": [
         {
@@ -35,10 +44,141 @@
       ]
     },
     {
-      "id": "names",
-      "type": "boolean",
-      "label": "Mostrar os nomes",
-      "default": true
+      "id": "layout",
+      "type": "select",
+      "label": "Formato",
+      "group": "Layout",
+      "options": [
+        {
+          "value": "tiles",
+          "label": "Blocos"
+        },
+        {
+          "value": "list",
+          "label": "Lista gigante"
+        },
+        {
+          "value": "chips",
+          "label": "Etiquetas"
+        }
+      ],
+      "default": "tiles",
+      "display": "buttons"
+    },
+    {
+      "id": "columns",
+      "type": "number",
+      "label": "Por linha no computador",
+      "group": "Layout",
+      "visible_if": {
+        "layout": "tiles"
+      },
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "id": "ratio",
+      "type": "select",
+      "label": "Formato da imagem",
+      "group": "Layout",
+      "visible_if": {
+        "layout": "tiles"
+      },
+      "options": [
+        {
+          "value": "4 / 5",
+          "label": "Retrato"
+        },
+        {
+          "value": "1 / 1",
+          "label": "Quadrado"
+        },
+        {
+          "value": "16 / 9",
+          "label": "Paisagem"
+        }
+      ],
+      "default": "4 / 5",
+      "display": "buttons"
+    },
+    {
+      "id": "tone",
+      "type": "select",
+      "label": "Cores",
+      "help": "Acento e invertidas usam as cores do tema; personalizadas, as duas abaixo.",
+      "group": "Cores",
+      "options": [
+        {
+          "value": "default",
+          "label": "As da página"
+        },
+        {
+          "value": "surface",
+          "label": "Superfície"
+        },
+        {
+          "value": "accent",
+          "label": "Acento"
+        },
+        {
+          "value": "invert",
+          "label": "Invertidas"
+        },
+        {
+          "value": "custom",
+          "label": "Personalizadas"
+        }
+      ],
+      "default": "default",
+      "display": "dropdown"
+    },
+    {
+      "id": "background_color",
+      "type": "color",
+      "label": "Fundo",
+      "group": "Cores",
+      "visible_if": {
+        "tone": "custom"
+      },
+      "default": "#0b0b0b"
+    },
+    {
+      "id": "text_color",
+      "type": "color",
+      "label": "Texto",
+      "group": "Cores",
+      "visible_if": {
+        "tone": "custom"
+      },
+      "default": "#ffffff"
+    },
+    {
+      "id": "spacing",
+      "type": "select",
+      "label": "Espaço em volta",
+      "group": "Layout",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "normal",
+      "display": "buttons"
     }
   ]
 }

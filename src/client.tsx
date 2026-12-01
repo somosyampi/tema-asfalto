@@ -8,8 +8,9 @@ import { Video } from '@yampi/store-components/video'
 import type { ComponentType, ReactNode } from 'react'
 import { createPortal, flushSync } from 'react-dom'
 import { createRoot } from 'react-dom/client'
+import { Countdown } from './countdown'
 
-const ISLANDS: Record<string, ComponentType<never>> = { AddKit, CartButton, Combos, CookieNotice, ProductView, QuickBuy, SearchBox, Video }
+const ISLANDS: Record<string, ComponentType<never>> = { AddKit, CartButton, Combos, Countdown, CookieNotice, ProductView, QuickBuy, SearchBox, Video }
 
 // ponytail: as ilhas são desenhadas de novo no navegador, não hidratadas: um portal por ilha, todas sob o mesmo
 // CartProvider, para dividirem a sacola. Hidratar sem trocar o HTML pede o formato do React Server Components.

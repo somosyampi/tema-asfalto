@@ -1,0 +1,107 @@
+{
+  "name": "Carrossel de imagens",
+  "icon": "banner",
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "search",
+    "page"
+  ],
+  "settings": [
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo",
+      "group": "Textos"
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Título",
+      "group": "Textos"
+    },
+    {
+      "id": "banners",
+      "type": "banners",
+      "label": "Imagens",
+      "max": 12
+    },
+    {
+      "id": "per_view",
+      "type": "number",
+      "label": "Imagens por vez no computador",
+      "group": "Layout",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "id": "ratio",
+      "type": "select",
+      "label": "Formato",
+      "group": "Layout",
+      "options": [
+        {
+          "value": "auto",
+          "label": "O da imagem"
+        },
+        {
+          "value": "4 / 5",
+          "label": "Retrato"
+        },
+        {
+          "value": "1 / 1",
+          "label": "Quadrado"
+        },
+        {
+          "value": "16 / 9",
+          "label": "Paisagem"
+        }
+      ],
+      "default": "auto",
+      "display": "buttons"
+    },
+    {
+      "id": "full",
+      "type": "boolean",
+      "label": "De ponta a ponta",
+      "group": "Layout",
+      "default": true
+    },
+    {
+      "id": "captions",
+      "type": "boolean",
+      "label": "Nome do banner como legenda",
+      "group": "Layout",
+      "default": false
+    },
+    {
+      "id": "spacing",
+      "type": "select",
+      "label": "Espaço em volta",
+      "group": "Layout",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "none",
+      "display": "buttons"
+    }
+  ]
+}

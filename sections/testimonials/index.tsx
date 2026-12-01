@@ -1,37 +1,54 @@
 import { Rating } from '@yampi/store-components/rating'
 import type { ReviewValue } from '@yampi/storefront-core/model'
 import type { CSSProperties } from 'react'
-import type { Props } from '../../src/shared'
+import { frame, Head, Hint, type Props, type Settings } from '../../src/shared'
 import Link from '../../src/shims/link'
 
-const EXAMPLES: ReviewValue[] = [1, 2, 3].map((id) => ({
-  id: -id,
+type Quote = { key: string; name: string; detail: string | null; href: string | null; text: string; rating: number }
+
+const EXAMPLES: Quote[] = [1, 2, 3].map((id) => ({
+  key: `exemplo-${id}`,
+  name: 'Nome de quem comprou',
+  detail: '@perfil',
+  href: null,
+  text: 'O depoimento aparece aqui, com a nota que a pessoa deu. Escreva os seus ou escolha avaliações da loja.',
   rating: 5,
-  name: 'Nome do cliente',
-  message: 'O depoimento de quem comprou aparece aqui, com a nota que deu ao produto.',
-  created_at: { date: '' },
-  product: null,
 }))
 
 export default function Testimonials({ settings, preview }: Props) {
-  const reviews: ReviewValue[] = settings.reviews.length || !preview ? settings.reviews : EXAMPLES
-  const { title, visible = 4 } = settings
-  if (!reviews.length) return null
+  const written: Quote[] = (settings.items as Settings[]).flatMap((item, index) =>
+    item.text ? [{ key: `item-${index}`, name: item.name || 'Cliente', detail: item.detail || null, href: null, text: item.text, rating: Number(item.rating) || 5 }] : [],
+  )
+  const reviews: Quote[] = (settings.reviews as ReviewValue[]).map((review) => ({
+    key: `review-${review.id}`,
+    name: review.name,
+    detail: review.product?.name ?? null,
+    href: review.product ? `/produto/${review.product.slug}` : null,
+    text: review.message,
+    rating: review.rating,
+  }))
+  const quotes = [...written, ...reviews]
+  if (!quotes.length && !preview) return null
+  const { style, ...rest } = frame(settings, 'testimonials')
 
   return (
-    <section className="testimonials" style={{ '--visible': visible } as CSSProperties}>
-      {title && <h2>{title}</h2>}
-      <ul>
-        {reviews.map((review, index) => (
-          <li key={index} className="testimonial">
-            <Rating value={review.rating} />
-            <blockquote>{review.message}</blockquote>
+    <section {...rest} data-layout={settings.layout} style={{ ...style, '--visible': settings.visible } as CSSProperties}>
+      <Head eyebrow={settings.eyebrow} title={settings.title} />
+      <ul className="quotes">
+        {(quotes.length ? quotes : EXAMPLES).map((quote) => (
+          <li key={quote.key} className="quote">
+            <Rating value={quote.rating} />
+            <blockquote>
+              <p>{quote.text}</p>
+            </blockquote>
             <p className="byline">
-              <strong>{review.name}</strong> {review.product && <Link href={`/produto/${review.product.slug}`}>{review.product.name}</Link>}
+              <strong>{quote.name}</strong>
+              {quote.detail && (quote.href ? <Link href={quote.href}>{quote.detail}</Link> : <span>{quote.detail}</span>)}
             </p>
           </li>
         ))}
       </ul>
+      {!quotes.length && <Hint>Escreva depoimentos ou escolha avaliações da loja.</Hint>}
     </section>
   )
 }

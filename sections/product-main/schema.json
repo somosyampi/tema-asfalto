@@ -42,6 +42,24 @@
       "default": true
     },
     {
+      "id": "gallery",
+      "type": "select",
+      "label": "Miniaturas das fotos",
+      "group": "Fotos",
+      "options": [
+        {
+          "value": "side",
+          "label": "Ao lado"
+        },
+        {
+          "value": "below",
+          "label": "Embaixo"
+        }
+      ],
+      "default": "side",
+      "display": "buttons"
+    },
+    {
       "id": "add_label",
       "type": "text",
       "label": "Texto do botão de compra",
@@ -52,13 +70,35 @@
     {
       "id": "low_stock",
       "type": "number",
-      "label": "Aviso de estoque baixo",
-      "group": "Compra",
+      "label": "Aviso de últimas peças",
       "help": "Com até quantas unidades o produto avisa que está acabando; 0 desliga o aviso.",
+      "group": "Compra",
       "min": 0,
       "max": 20,
       "step": 1,
       "default": 5
+    },
+    {
+      "id": "perks",
+      "type": "textarea",
+      "label": "Garantias perto do botão",
+      "help": "Uma por linha.",
+      "group": "Compra",
+      "default": "Envio em até 24 horas úteis\nTroca grátis em 30 dias\nCompra 100% segura"
+    },
+    {
+      "id": "size_label",
+      "type": "text",
+      "label": "Link da tabela de medidas: texto",
+      "group": "Compra",
+      "default": "Tabela de medidas"
+    },
+    {
+      "id": "size_link",
+      "type": "url",
+      "label": "Link da tabela de medidas",
+      "help": "Uma página de atendimento, como /atendimento/tabela-de-medidas. Vazio, o link não aparece.",
+      "group": "Compra"
     },
     {
       "id": "show_kits",

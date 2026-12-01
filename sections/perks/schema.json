@@ -16,7 +16,7 @@
       "id": "items",
       "type": "list",
       "label": "Itens",
-      "max": 12,
+      "max": 8,
       "fields": [
         {
           "id": "icon",
@@ -87,74 +87,133 @@
           "display": "images"
         },
         {
+          "id": "title",
+          "type": "text",
+          "label": "Título"
+        },
+        {
           "id": "text",
-          "type": "richtext",
+          "type": "text",
           "label": "Texto"
         }
       ],
       "default": [
         {
           "icon": "shipment",
-          "text": [
-            {
-              "type": "paragraph",
-              "children": [
-                {
-                  "text": "Envio rápido e garantido",
-                  "bold": true
-                },
-                {
-                  "text": ", para todo Brasil"
-                }
-              ]
-            }
-          ]
+          "title": "Envio rápido",
+          "text": "Para todo o Brasil"
         },
         {
-          "icon": "credit-card",
-          "text": [
-            {
-              "type": "paragraph",
-              "children": [
-                {
-                  "text": "Parcele suas compras",
-                  "bold": true
-                },
-                {
-                  "text": " com cartão de crédito"
-                }
-              ]
-            }
-          ]
+          "icon": "pix",
+          "title": "Desconto no Pix",
+          "text": "Pague na hora e economize"
+        },
+        {
+          "icon": "refresh",
+          "title": "Troca fácil",
+          "text": "Até 30 dias depois de receber"
         },
         {
           "icon": "lock",
-          "text": [
-            {
-              "type": "paragraph",
-              "children": [
-                {
-                  "text": "Loja confiável",
-                  "bold": true
-                },
-                {
-                  "text": " com tecnologia segura"
-                }
-              ]
-            }
-          ]
+          "title": "Compra segura",
+          "text": "Seus dados protegidos"
         }
       ]
     },
     {
-      "id": "icon_color",
+      "id": "layout",
+      "type": "select",
+      "label": "Formato",
+      "group": "Layout",
+      "options": [
+        {
+          "value": "strip",
+          "label": "Faixa"
+        },
+        {
+          "value": "cards",
+          "label": "Blocos"
+        }
+      ],
+      "default": "strip",
+      "display": "buttons"
+    },
+    {
+      "id": "tone",
+      "type": "select",
+      "label": "Cores",
+      "help": "Acento e invertidas usam as cores do tema; personalizadas, as duas abaixo.",
+      "group": "Cores",
+      "options": [
+        {
+          "value": "default",
+          "label": "As da página"
+        },
+        {
+          "value": "surface",
+          "label": "Superfície"
+        },
+        {
+          "value": "accent",
+          "label": "Acento"
+        },
+        {
+          "value": "invert",
+          "label": "Invertidas"
+        },
+        {
+          "value": "custom",
+          "label": "Personalizadas"
+        }
+      ],
+      "default": "default",
+      "display": "dropdown"
+    },
+    {
+      "id": "background_color",
       "type": "color",
-      "label": "Cor dos ícones"
+      "label": "Fundo",
+      "group": "Cores",
+      "visible_if": {
+        "tone": "custom"
+      },
+      "default": "#0b0b0b"
     },
     {
       "id": "text_color",
       "type": "color",
-      "label": "Cor do texto"
+      "label": "Texto",
+      "group": "Cores",
+      "visible_if": {
+        "tone": "custom"
+      },
+      "default": "#ffffff"
+    },
+    {
+      "id": "spacing",
+      "type": "select",
+      "label": "Espaço em volta",
+      "group": "Layout",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "small",
+      "display": "buttons"
     }
   ]
 }

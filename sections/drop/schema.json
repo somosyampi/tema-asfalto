@@ -1,0 +1,161 @@
+{
+  "name": "Drop com contagem regressiva",
+  "icon": "clock",
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "page"
+  ],
+  "settings": [
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo",
+      "group": "Textos",
+      "default": "Próximo drop"
+    },
+    {
+      "id": "title",
+      "type": "textarea",
+      "label": "Título",
+      "help": "Cada linha do texto é uma linha do título.",
+      "group": "Textos",
+      "default": "Drop 02"
+    },
+    {
+      "id": "text",
+      "type": "textarea",
+      "label": "Texto",
+      "group": "Textos",
+      "default": "Edição limitada, sem reposição. Quando acabar, acabou."
+    },
+    {
+      "id": "date",
+      "type": "text",
+      "label": "Dia e hora do drop",
+      "help": "No horário de Brasília, como 20/12/2026 19:00. Vazio, a seção mostra \"em breve\".",
+      "placeholder": "20/12/2026 19:00",
+      "default": ""
+    },
+    {
+      "id": "soon_text",
+      "type": "text",
+      "label": "Texto sem data",
+      "group": "Textos",
+      "default": "Em breve"
+    },
+    {
+      "id": "live_text",
+      "type": "text",
+      "label": "Texto quando o drop abre",
+      "group": "Textos",
+      "default": "Já está no ar"
+    },
+    {
+      "id": "cta_label",
+      "type": "text",
+      "label": "Botão: texto",
+      "help": "Vazio, o botão não aparece.",
+      "group": "Botões",
+      "default": "Ver a coleção"
+    },
+    {
+      "id": "cta_link",
+      "type": "url",
+      "label": "Botão: link",
+      "group": "Botões",
+      "default": "/"
+    },
+    {
+      "id": "banners",
+      "type": "banners",
+      "label": "Imagem",
+      "max": 1
+    },
+    {
+      "id": "flip",
+      "type": "boolean",
+      "label": "Imagem à direita",
+      "group": "Layout",
+      "default": true
+    },
+    {
+      "id": "tone",
+      "type": "select",
+      "label": "Cores",
+      "help": "Acento e invertidas usam as cores do tema; personalizadas, as duas abaixo.",
+      "group": "Cores",
+      "options": [
+        {
+          "value": "default",
+          "label": "As da página"
+        },
+        {
+          "value": "surface",
+          "label": "Superfície"
+        },
+        {
+          "value": "accent",
+          "label": "Acento"
+        },
+        {
+          "value": "invert",
+          "label": "Invertidas"
+        },
+        {
+          "value": "custom",
+          "label": "Personalizadas"
+        }
+      ],
+      "default": "invert",
+      "display": "dropdown"
+    },
+    {
+      "id": "background_color",
+      "type": "color",
+      "label": "Fundo",
+      "group": "Cores",
+      "visible_if": {
+        "tone": "custom"
+      },
+      "default": "#0b0b0b"
+    },
+    {
+      "id": "text_color",
+      "type": "color",
+      "label": "Texto",
+      "group": "Cores",
+      "visible_if": {
+        "tone": "custom"
+      },
+      "default": "#ffffff"
+    },
+    {
+      "id": "spacing",
+      "type": "select",
+      "label": "Espaço em volta",
+      "group": "Layout",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "normal",
+      "display": "buttons"
+    }
+  ]
+}

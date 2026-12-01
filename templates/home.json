@@ -5,15 +5,44 @@
       "type": "hero"
     },
     {
-      "id": "shelf",
-      "type": "shelf"
+      "id": "faixa",
+      "type": "marquee"
     },
     {
-      "id": "story",
-      "type": "story"
+      "id": "lancamentos",
+      "type": "shelf",
+      "settings": {
+        "eyebrow": "Acabou de chegar",
+        "title": "Lançamentos",
+        "badge": "Novo"
+      }
     },
     {
-      "id": "perks",
+      "id": "categorias",
+      "type": "categories"
+    },
+    {
+      "id": "drop",
+      "type": "drop"
+    },
+    {
+      "id": "lookbook",
+      "type": "lookbook"
+    },
+    {
+      "id": "ranking",
+      "type": "ranking"
+    },
+    {
+      "id": "campanha",
+      "type": "video-wide"
+    },
+    {
+      "id": "depoimentos",
+      "type": "testimonials"
+    },
+    {
+      "id": "beneficios",
       "type": "perks"
     }
   ]

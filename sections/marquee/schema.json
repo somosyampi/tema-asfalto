@@ -1,0 +1,196 @@
+{
+  "name": "Faixa em movimento",
+  "icon": "text-box",
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "search",
+    "page"
+  ],
+  "groups": [
+    "footer"
+  ],
+  "settings": [
+    {
+      "id": "items",
+      "type": "textarea",
+      "label": "Frases",
+      "help": "Uma por linha.",
+      "default": "Novos drops toda semana\nEdição limitada\nStreetwear original\nTroca fácil em 30 dias"
+    },
+    {
+      "id": "separator",
+      "type": "select",
+      "label": "Separador",
+      "options": [
+        {
+          "value": "✦",
+          "label": "✦"
+        },
+        {
+          "value": "●",
+          "label": "●"
+        },
+        {
+          "value": "✕",
+          "label": "✕"
+        },
+        {
+          "value": "/",
+          "label": "/"
+        },
+        {
+          "value": "★",
+          "label": "★"
+        }
+      ],
+      "default": "✦",
+      "display": "buttons"
+    },
+    {
+      "id": "size",
+      "type": "select",
+      "label": "Tamanho",
+      "group": "Layout",
+      "options": [
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "medium",
+          "label": "Médio"
+        },
+        {
+          "value": "huge",
+          "label": "Gigante"
+        }
+      ],
+      "default": "medium",
+      "display": "buttons"
+    },
+    {
+      "id": "font",
+      "type": "select",
+      "label": "Fonte",
+      "group": "Layout",
+      "options": [
+        {
+          "value": "display",
+          "label": "A dos títulos"
+        },
+        {
+          "value": "text",
+          "label": "A do texto"
+        }
+      ],
+      "default": "display",
+      "display": "buttons"
+    },
+    {
+      "id": "speed",
+      "type": "select",
+      "label": "Velocidade",
+      "group": "Movimento",
+      "options": [
+        {
+          "value": "1.6",
+          "label": "Lenta"
+        },
+        {
+          "value": "1",
+          "label": "Normal"
+        },
+        {
+          "value": "0.6",
+          "label": "Rápida"
+        }
+      ],
+      "default": "1",
+      "display": "buttons"
+    },
+    {
+      "id": "direction",
+      "type": "select",
+      "label": "Direção",
+      "group": "Movimento",
+      "options": [
+        {
+          "value": "left",
+          "label": "Para a esquerda"
+        },
+        {
+          "value": "right",
+          "label": "Para a direita"
+        }
+      ],
+      "default": "left",
+      "display": "buttons"
+    },
+    {
+      "id": "tilt",
+      "type": "boolean",
+      "label": "Faixa inclinada",
+      "group": "Layout",
+      "default": false
+    },
+    {
+      "id": "link",
+      "type": "url",
+      "label": "Link",
+      "help": "A faixa inteira leva a esta página."
+    },
+    {
+      "id": "tone",
+      "type": "select",
+      "label": "Cores",
+      "help": "Acento e invertidas usam as cores do tema; personalizadas, as duas abaixo.",
+      "group": "Cores",
+      "options": [
+        {
+          "value": "default",
+          "label": "As da página"
+        },
+        {
+          "value": "surface",
+          "label": "Superfície"
+        },
+        {
+          "value": "accent",
+          "label": "Acento"
+        },
+        {
+          "value": "invert",
+          "label": "Invertidas"
+        },
+        {
+          "value": "custom",
+          "label": "Personalizadas"
+        }
+      ],
+      "default": "invert",
+      "display": "dropdown"
+    },
+    {
+      "id": "background_color",
+      "type": "color",
+      "label": "Fundo",
+      "group": "Cores",
+      "visible_if": {
+        "tone": "custom"
+      },
+      "default": "#0b0b0b"
+    },
+    {
+      "id": "text_color",
+      "type": "color",
+      "label": "Texto",
+      "group": "Cores",
+      "visible_if": {
+        "tone": "custom"
+      },
+      "default": "#ffffff"
+    }
+  ]
+}

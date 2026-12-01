@@ -19,16 +19,74 @@
       "id": "mosaic",
       "type": "boolean",
       "label": "Mosaico",
+      "help": "O primeiro banner ocupa duas linhas.",
+      "group": "Layout",
       "default": false
     },
     {
       "id": "flip",
       "type": "boolean",
       "label": "Inverter o mosaico",
+      "group": "Layout",
       "visible_if": {
         "mosaic": true
       },
       "default": false
+    },
+    {
+      "id": "gap",
+      "type": "select",
+      "label": "Espaço entre os banners",
+      "group": "Layout",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "small",
+      "display": "buttons"
+    },
+    {
+      "id": "full",
+      "type": "boolean",
+      "label": "De ponta a ponta",
+      "group": "Layout",
+      "default": false
+    },
+    {
+      "id": "spacing",
+      "type": "select",
+      "label": "Espaço em volta",
+      "group": "Layout",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "normal",
+      "display": "buttons"
     }
   ]
 }

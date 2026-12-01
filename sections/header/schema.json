@@ -11,7 +11,33 @@
       "id": "promotions",
       "type": "boolean",
       "label": "Promoções no menu",
+      "group": "Menu",
       "default": true
+    },
+    {
+      "id": "links",
+      "type": "list",
+      "label": "Links extras",
+      "group": "Menu",
+      "max": 6,
+      "fields": [
+        {
+          "id": "label",
+          "type": "text",
+          "label": "Texto"
+        },
+        {
+          "id": "link",
+          "type": "url",
+          "label": "Link"
+        },
+        {
+          "id": "highlight",
+          "type": "boolean",
+          "label": "Destacar",
+          "default": false
+        }
+      ]
     },
     {
       "id": "search_placeholder",

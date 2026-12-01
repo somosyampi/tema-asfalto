@@ -1,35 +1,43 @@
 import { https } from '@yampi/store-components/lib/home'
 import type { CategoryValue, Store } from '@yampi/storefront-core/model'
-import { EXAMPLE_IMAGE, type Props } from '../../src/shared'
+import type { CSSProperties } from 'react'
+import { frame, Head, pad, type Props } from '../../src/shared'
 import Image from '../../src/shims/image'
 import Link from '../../src/shims/link'
 
-const EXAMPLES = [1, 2, 3, 4].map((id) => ({ id: -id, name: 'Categoria', href: '/', cover: EXAMPLE_IMAGE }))
+type Tile = { id: number; name: string; href: string; cover: string | null }
 
-function tiles(store: Store, items: { category: CategoryValue | null; image: { url: string } | null }[]) {
-  const covers = new Map(store.categories.flatMap((category) => [category, ...(category.children?.data ?? [])]).map((category) => [category.id, category.category_cover]))
-  return items.flatMap(({ category, image }) => {
-    if (!category) return []
-    const cover = image?.url ?? covers.get(category.id)
-    return [{ id: category.id, name: category.name, href: `/${category.slug}`, cover: cover ? https(cover) : null }]
-  })
+function tiles(store: Store, items: { category: CategoryValue | null; image: { url: string } | null }[]): Tile[] {
+  const all = store.categories.flatMap((category) => [category, ...(category.children?.data ?? [])])
+  const covers = new Map(all.map((category) => [category.id, category.category_cover]))
+  const chosen = items.flatMap(({ category, image }) => (category ? [{ ...category, cover: image?.url ?? covers.get(category.id) ?? null }] : []))
+  // Sem escolha, valem as categorias principais da loja, para a seção já sair pronta.
+  const list = chosen.length ? chosen : store.categories.map(({ id, name, slug, category_cover }) => ({ id, name, slug, cover: category_cover ?? null }))
+  return list.map(({ id, name, slug, cover }) => ({ id, name, href: `/${slug}`, cover: cover ? https(cover) : null }))
 }
 
-export default function Categories({ settings, store, preview }: Props) {
-  const found = tiles(store, settings.items)
-  const categories = found.length || !preview ? found : EXAMPLES
-  const { title, names = true } = settings
-  if (!categories.length) return null
+export default function Categories({ settings, store }: Props) {
+  const list = tiles(store, settings.items)
+  if (!list.length) return null
+  const { style, ...rest } = frame(settings, 'categories')
+  const layout = settings.layout as string
 
   return (
-    <section className="categories">
-      {title && <h2>{title}</h2>}
-      <ul>
-        {categories.map((category) => (
+    <section {...rest} data-layout={layout} style={{ ...style, '--columns': settings.columns, '--ratio': settings.ratio } as CSSProperties}>
+      <Head eyebrow={settings.eyebrow} title={settings.title} />
+      <ul className="categories-list">
+        {list.map((category, index) => (
           <li key={category.id}>
             <Link href={category.href}>
-              <span className="category-cover">{category.cover && <Image src={category.cover} alt="" fill sizes="(min-width: 900px) 16vw, 40vw" />}</span>
-              <span className={names || !category.cover ? 'category-name' : 'sr-only'}>{category.name}</span>
+              {layout !== 'chips' && (
+                <span className="category-cover">{category.cover && <Image src={category.cover} alt="" fill sizes={layout === 'list' ? '240px' : `(min-width: 900px) ${Math.round(90 / settings.columns)}vw, 45vw`} />}</span>
+              )}
+              {layout === 'list' && (
+                <span className="category-index" aria-hidden="true">
+                  {pad(index + 1)}
+                </span>
+              )}
+              <span className="category-name">{category.name}</span>
             </Link>
           </li>
         ))}

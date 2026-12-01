@@ -10,19 +10,18 @@
       "id": "title",
       "type": "text",
       "label": "Título",
+      "help": "{busca} vira o termo buscado.",
       "group": "Topo",
-      "default": "Resultados para “{busca}”",
-      "help": "{busca} vira o termo buscado."
+      "default": "Busca: {busca}"
     },
     {
       "id": "title_align",
       "type": "select",
       "label": "Alinhamento do título",
       "group": "Topo",
-      "display": "buttons",
       "options": [
         {
-          "value": "left",
+          "value": "start",
           "label": "Esquerda"
         },
         {
@@ -30,7 +29,8 @@
           "label": "Centro"
         }
       ],
-      "default": "center"
+      "default": "start",
+      "display": "buttons"
     },
     {
       "id": "show_breadcrumbs",
@@ -52,9 +52,9 @@
       "label": "Produtos por linha no computador",
       "group": "Produtos",
       "min": 2,
-      "max": 5,
+      "max": 6,
       "step": 1,
-      "default": 3
+      "default": 4
     },
     {
       "id": "columns_mobile",
@@ -70,8 +70,8 @@
       "id": "filters",
       "type": "select",
       "label": "Filtros",
+      "help": "No celular, os filtros abrem sempre num painel.",
       "group": "Filtros",
-      "display": "buttons",
       "options": [
         {
           "value": "sidebar",
@@ -86,8 +86,8 @@
           "label": "Esconder"
         }
       ],
-      "default": "sidebar",
-      "help": "No celular, os filtros abrem sempre num painel."
+      "default": "drawer",
+      "display": "buttons"
     },
     {
       "id": "sort_best_sellers",
@@ -129,15 +129,15 @@
       "type": "text",
       "label": "Mensagem",
       "group": "Sem resultados",
-      "default": "Nenhuma peça encontrada para “{busca}”."
+      "default": "Nada encontrado para “{busca}”."
     },
     {
       "id": "show_popular",
       "type": "boolean",
       "label": "Sugerir os mais buscados",
+      "help": "Os termos mais buscados da loja, também na busca curta demais.",
       "group": "Sem resultados",
-      "default": true,
-      "help": "Os termos mais buscados da loja, também na busca curta demais."
+      "default": true
     },
     {
       "id": "popular_title",
