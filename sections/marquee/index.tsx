@@ -5,10 +5,12 @@ import Link from '../../src/shims/link'
 
 type MarqueeProps = { items: string[]; separator: string; speed?: number; reverse?: boolean; href?: string | null }
 
-// Cada grupo repete as frases até encher a tela; o segundo grupo, igual, fecha o laço sem emenda.
+// Cada grupo repete as frases até passar de 300 letras, mais que uma tela larga na letra menor; o segundo grupo, igual,
+// fecha o laço sem emenda.
 export function Marquee({ items, separator, speed = 1, reverse = false, href }: MarqueeProps) {
-  const copies = Math.max(1, Math.ceil(8 / items.length))
-  const chars = items.reduce((sum, item) => sum + item.length + 3, 0) * copies
+  const length = items.reduce((sum, item) => sum + item.length + 3, 0)
+  const copies = Math.ceil(300 / length)
+  const chars = length * copies
   const group = (hidden: boolean) => (
     <ul className="marquee-group" aria-hidden={hidden || undefined}>
       {Array.from({ length: copies }, (_, copy) =>

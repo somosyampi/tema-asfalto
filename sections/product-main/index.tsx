@@ -65,7 +65,9 @@ export default function ProductMain({ settings, store, model }: Props) {
   if (model.page !== 'product') return null
   const { product, siteUrl } = model
   const perks = lines(settings.perks)
-  const gallery = String(model.settings.product_gallery ?? 'side')
+  // A grade mostra as fotos do produto; quando uma variação tem fotos próprias, vale a galeria da ProductView, que as troca.
+  const chosen = String(model.settings.product_gallery ?? 'side')
+  const gallery = chosen === 'grid' && product.skus.some((sku) => sku.images.data.length > 0) ? 'side' : chosen
   const panels: Panel[] = [
     ...(product.description ? [{ id: 'descricao', title: 'Descrição', open: settings.description_open, content: <Prose html={product.description} /> }] : []),
     ...(settings.show_specifications && product.specifications ? [{ id: 'detalhes', title: 'Detalhes', content: <Prose html={product.specifications} /> }] : []),
