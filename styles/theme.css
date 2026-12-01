@@ -236,7 +236,7 @@ button {
 }
 
 .button:focus-visible {
-  outline-color: var(--ink);
+  outline-color: var(--tone-ink);
   outline-offset: 3px;
 }
 
@@ -776,6 +776,11 @@ body:not(:has(.home)) .notice[data-only-home] {
     padding-inline: var(--gutter);
   }
 
+  .marquee-group li {
+    white-space: normal;
+    text-align: center;
+  }
+
   .marquee-group[aria-hidden],
   .marquee-copy,
   .marquee-group li:last-child .marquee-sep,
@@ -1027,8 +1032,12 @@ body:not(:has(.home)) .notice[data-only-home] {
   }
 }
 
-.site:has(.home > yampi-section:first-of-type > .hero) .header[data-transparent]:not([data-sticky]) {
+/* Transparente ou não, ele sobe por cima do banner: sem a linha do tempo de rolagem, o fixo só fica com o fundo. */
+.site:has(.home > yampi-section:first-of-type > .hero) .header[data-transparent] {
   margin-bottom: calc(var(--header-h) * -1);
+}
+
+.site:has(.home > yampi-section:first-of-type > .hero) .header[data-transparent]:not([data-sticky]) {
   background: transparent;
   color: var(--header-overlay-ink, #fff);
 }
@@ -1050,10 +1059,8 @@ body:not(:has(.home)) .notice[data-only-home] {
   }
 }
 
-/* Fixo, ele só fica transparente onde o navegador sabe devolver o fundo ao rolar; nos outros, segue com o fundo. */
 @supports (animation-timeline: scroll()) {
   .site:has(.home > yampi-section:first-of-type > .hero) .header[data-transparent][data-sticky] {
-    margin-bottom: calc(var(--header-h) * -1);
     animation: header-fill linear both;
     animation-timeline: scroll();
     animation-range: 0 calc(var(--header-h) * 1.5);
@@ -2481,6 +2488,8 @@ body:not(:has(.home)) .notice[data-only-home] {
 }
 
 .reel {
+  --tone-ink: #fff;
+
   position: relative;
   display: grid;
   overflow: hidden;
@@ -3107,7 +3116,7 @@ a.banner:hover img {
   }
 
   .banners[data-mosaic] > :first-child {
-    grid-row: span 2;
+    grid-row: 1 / span 2;
   }
 
   .banners[data-mosaic][data-flip] {
@@ -3162,7 +3171,7 @@ a.banner:hover img {
 }
 
 .listing[data-align='center'] > .chips {
-  justify-content: center;
+  justify-content: safe center;
 }
 
 .toolbar {
@@ -3425,8 +3434,11 @@ a[aria-current] .swatch {
   .listing[data-filters='sidebar'] .listing-results .grid {
     grid-template-columns: repeat(max(2, var(--columns, 4) - 1), minmax(0, 1fr));
   }
+}
 
-  /* Na barra do topo, cada grupo abre ao passar o mouse ou ao receber o foco, aberto ou fechado o <details> do pacote. */
+/* Só com mouse: no toque, a barra do topo vira o painel de filtros, porque cada grupo abre ao passar o ponteiro ou ao
+   receber o foco, aberto ou fechado o <details> do pacote. */
+@media (min-width: 900px) and (hover: hover) {
   .listing[data-filters='top'] .filters {
     position: static;
     display: flex;

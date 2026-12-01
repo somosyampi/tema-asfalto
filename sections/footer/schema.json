@@ -11,7 +11,7 @@
       "id": "text",
       "type": "richtext",
       "label": "Texto sobre a loja",
-      "help": "Vazio, vale a descrição da loja."
+      "help": "Nos estilos de rodapé Marca gigante e Colunas. Vazio, vale a descrição da loja."
     },
     {
       "id": "wordmark_text",

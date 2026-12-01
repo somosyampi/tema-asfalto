@@ -29,8 +29,8 @@ export default function Hero({ settings, store, preview }: Props) {
           {settings.eyebrow && <p className="eyebrow">{settings.eyebrow}</p>}
           {title.length > 0 && (
             <h2>
-              {title.map((line) => (
-                <span key={line}>{line}</span>
+              {title.map((line, index) => (
+                <span key={index}>{line}</span>
               ))}
             </h2>
           )}

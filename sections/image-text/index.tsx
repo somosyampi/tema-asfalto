@@ -14,7 +14,7 @@ export default function ImageText({ settings, store, preview }: Props) {
         <div className={pair ? 'image-text-media image-text-pair' : 'image-text-media'}>
           {banners.map((banner) => (
             <span key={banner.id} className="frame">
-              <Photo banner={banner} sizes={pair ? '(min-width: 900px) 25vw, 45vw' : '(min-width: 900px) 50vw, 100vw'} />
+              <Photo banner={banner} sizes={`(min-width: 900px) ${(settings.media === 'wide' ? 60 : 50) / (pair ? 2 : 1)}vw, ${pair ? 45 : 100}vw`} />
             </span>
           ))}
         </div>
@@ -23,8 +23,8 @@ export default function ImageText({ settings, store, preview }: Props) {
         {settings.eyebrow && <p className="eyebrow">{settings.eyebrow}</p>}
         {title.length > 0 && (
           <h2>
-            {title.map((line) => (
-              <span key={line}>{line}</span>
+            {title.map((line, index) => (
+              <span key={index}>{line}</span>
             ))}
           </h2>
         )}

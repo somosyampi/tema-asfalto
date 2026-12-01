@@ -92,9 +92,9 @@ export function Art({ banner, sizes, priority = false, className }: { banner: Ba
   )
 }
 
-export function Linked({ banner, storeUrl, children, className }: { banner: Banner; storeUrl: string; children: ReactNode; className?: string }) {
+export function Linked({ banner, storeUrl, children, className, label }: { banner: Banner; storeUrl: string; children: ReactNode; className?: string; label?: string }) {
   return banner.link ? (
-    <Link href={toRoute(banner.link, storeUrl)} className={className}>
+    <Link href={toRoute(banner.link, storeUrl)} className={className} aria-label={banner.name ? undefined : label}>
       {children}
     </Link>
   ) : (

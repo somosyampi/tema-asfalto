@@ -9,6 +9,7 @@ export default function Drop({ settings, store, preview }: Props) {
   const title = lines(settings.title)
   // O HTML vai para o cache: no servidor só dá para afirmar que o drop já abriu, não quanto falta.
   const open = when !== null && when.at <= Date.now()
+  const live = settings.live_text || 'No ar'
 
   return (
     <section {...frame(settings, 'drop')} data-flip={settings.flip || undefined} data-media={banner ? '' : undefined}>
@@ -21,14 +22,14 @@ export default function Drop({ settings, store, preview }: Props) {
         {settings.eyebrow && <p className="eyebrow">{settings.eyebrow}</p>}
         {title.length > 0 && (
           <h2>
-            {title.map((line) => (
-              <span key={line}>{line}</span>
+            {title.map((line, index) => (
+              <span key={index}>{line}</span>
             ))}
           </h2>
         )}
         {settings.text && <p className="lead">{settings.text}</p>}
         <div className="drop-clock">
-          {when && !open ? <Countdown at={when.at} live={settings.live_text || 'No ar'} /> : <p className="countdown-live">{open ? settings.live_text : settings.soon_text}</p>}
+          {when && !open ? <Countdown at={when.at} live={live} /> : <p className="countdown-live">{open ? live : settings.soon_text || 'Em breve'}</p>}
           {when && (
             <p className="drop-when">
               <time dateTime={new Date(when.at).toISOString()}>{when.label}</time>

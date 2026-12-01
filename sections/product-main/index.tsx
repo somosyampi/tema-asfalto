@@ -22,11 +22,13 @@ type Panel = { id: string; title: string; open?: boolean; content: ReactNode }
 
 // Abas de rádio, sem JavaScript: cada rádio marcado mostra o painel de mesma posição.
 function InfoTabs({ panels }: { panels: Panel[] }) {
+  const first = panels[0].open === false ? 1 : 0
+
   return (
     <div className="info-tabs">
       {panels.map((panel, index) => (
         <Fragment key={panel.id}>
-          <input type="radio" name="informacoes" id={`info-${panel.id}`} defaultChecked={index === 0} />
+          <input type="radio" name="informacoes" id={`info-${panel.id}`} defaultChecked={index === first} />
           <label htmlFor={`info-${panel.id}`}>{panel.title}</label>
         </Fragment>
       ))}

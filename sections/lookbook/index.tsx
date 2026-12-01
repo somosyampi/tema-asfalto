@@ -14,8 +14,8 @@ export default function Lookbook({ settings, store, preview }: Props) {
       <ul className="looks">
         {banners.map((banner, index) => (
           <li key={banner.id} className="look">
-            <Linked banner={banner} storeUrl={store.base_url} className="look-frame">
-              <Photo banner={banner} sizes={strip ? '(min-width: 900px) 30vw, 70vw' : `(min-width: 900px) ${Math.round(100 / settings.columns)}vw, 50vw`} />
+            <Linked banner={banner} storeUrl={store.base_url} className="look-frame" label={`Look ${pad(index + 1)}`}>
+              <Photo banner={banner} sizes={strip ? '(min-width: 900px) 30vw, 70vw' : settings.layout === 'mosaic' ? '(min-width: 900px) 50vw, 100vw' : `(min-width: 900px) ${Math.round(100 / settings.columns)}vw, 50vw`} />
               {(settings.numbers || (settings.names && banner.name)) && (
                 <span className="look-caption">
                   {settings.numbers && <b>Look {pad(index + 1)}</b>}
