@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="pt-BR">
+  <meta charset="utf-8" />
+  <title>Principal 3 · Queima de estoque</title>
+  <link rel="stylesheet" href="banners.css" />
+  <style>
+    .p3 {
+      --grain: 0.35;
+
+      background: var(--acid);
+      color: var(--ink);
+    }
+
+    .p3 .big {
+      position: absolute;
+      z-index: 10;
+      display: grid;
+      justify-items: start;
+    }
+
+    .p3 .upto {
+      font: 400 var(--upto) / 0.86 var(--display);
+      text-transform: uppercase;
+    }
+
+    /* O número leva a foto por dentro das letras: os rastros de luz viram o recheio do 50%. */
+    .p3 .number {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.03em;
+      font: 400 var(--number) / 0.8 var(--display);
+    }
+
+    .p3 .number b {
+      font-weight: 400;
+      background: url(fotos/rastros-de-luz.jpg) var(--focus, 50% 50%) / cover;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-stroke: 0.012em var(--ink);
+    }
+
+    .p3 .off {
+      writing-mode: vertical-rl;
+      rotate: 180deg;
+      margin-top: 0.05em;
+      font-size: 0.26em;
+      line-height: 0.86;
+      text-transform: uppercase;
+    }
+
+    .p3 .tag {
+      background: var(--ink);
+      color: var(--acid);
+    }
+
+    .p3 .sticker {
+      background: var(--sale);
+      color: var(--ink);
+    }
+
+    .p3 .sticker b {
+      font-size: calc(var(--d) * 0.19);
+      line-height: 0.92;
+      text-transform: uppercase;
+    }
+
+    .p3.desktop .big {
+      --upto: 170px;
+      --number: 636px;
+
+      top: 96px;
+      left: 110px;
+      gap: 14px;
+    }
+
+    .p3.desktop .stack {
+      top: 196px;
+      left: 1680px;
+      right: 110px;
+    }
+
+    .p3.desktop .tag {
+      margin-bottom: 34px;
+    }
+
+    .p3.desktop .title {
+      --size: 134px;
+
+      margin-bottom: 24px;
+    }
+
+    .p3.desktop .lead {
+      --size: 34px;
+      --measure: 600px;
+
+      margin-bottom: 32px;
+    }
+
+    .p3.desktop .sticker {
+      --d: 230px;
+      --r: 14deg;
+
+      top: 70px;
+      left: 1200px;
+    }
+
+    .p3.desktop .tape {
+      --r: -2.5deg;
+
+      left: -80px;
+      top: 846px;
+    }
+
+    .p3.mobile .big {
+      --upto: 130px;
+      --number: 404px;
+
+      top: 76px;
+      left: 64px;
+      gap: 8px;
+    }
+
+    .p3.mobile .stack {
+      top: 712px;
+      left: 72px;
+      right: 72px;
+    }
+
+    .p3.mobile .tag {
+      --size: 30px;
+
+      margin-bottom: 30px;
+    }
+
+    .p3.mobile .title {
+      --size: 150px;
+
+      margin-bottom: 26px;
+    }
+
+    .p3.mobile .lead {
+      --size: 42px;
+      --measure: 920px;
+
+      margin-bottom: 36px;
+    }
+
+    .p3.mobile .cta {
+      --size: 36px;
+      --height: 112px;
+    }
+
+    .p3.mobile .sticker {
+      --d: 210px;
+      --r: 14deg;
+
+      top: 1206px;
+      right: 64px;
+    }
+
+    .p3.mobile .tape {
+      --size: 40px;
+      --r: -4deg;
+
+      left: -60px;
+      top: 566px;
+    }
+  </style>
+
+  <section class="art desktop p3" data-file="principal-3-computador">
+    <div class="big">
+      <span class="upto">Até</span>
+      <p class="number"><b>50%</b><span class="off">Off</span></p>
+    </div>
+    <div class="sticker"><b>Últimas<br />peças</b></div>
+    <div class="stack">
+      <span class="tag label">Só até domingo, 13.12</span>
+      <h1 class="title"><span>Queima</span><span>de estoque</span></h1>
+      <p class="lead">Tênis, moletons e bonés com até 50% off, enquanto durar o estoque.</p>
+      <span class="cta cta-ink">Aproveitar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 12h16M13 5l7 7-7 7" /></svg></span>
+    </div>
+    <p class="tape">Queima de estoque <i></i> Últimas peças <i></i> Até 50% off <i></i> Queima de estoque <i></i> Últimas peças <i></i> Até 50% off <i></i> Queima de estoque <i></i> Últimas peças</p>
+  </section>
+
+  <section class="art mobile p3" data-file="principal-3-celular">
+    <div class="big">
+      <span class="upto">Até</span>
+      <p class="number"><b>50%</b><span class="off">Off</span></p>
+    </div>
+    <div class="sticker"><b>Últimas<br />peças</b></div>
+    <p class="tape">Queima de estoque <i></i> Últimas peças <i></i> Até 50% off <i></i> Queima de estoque</p>
+    <div class="stack">
+      <span class="tag label">Só até domingo, 13.12</span>
+      <h1 class="title"><span>Queima</span><span>de estoque</span></h1>
+      <p class="lead">Tênis, moletons e bonés com até 50% off, enquanto durar o estoque.</p>
+      <span class="cta cta-ink">Aproveitar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 12h16M13 5l7 7-7 7" /></svg></span>
+    </div>
+  </section>
+</html>

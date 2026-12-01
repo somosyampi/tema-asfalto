@@ -1,0 +1,260 @@
+@font-face {
+  font-family: Anton;
+  src: url(../../public/fonts/anton-latin.23aab0b269.woff2) format('woff2');
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url(../../public/fonts/space-grotesk-latin.a0d054c4af.woff2) format('woff2');
+  font-weight: 300 700;
+  font-display: block;
+}
+
+@font-face {
+  font-family: Unbounded;
+  src: url(../../public/fonts/unbounded-latin.d7f07f8a30.woff2) format('woff2');
+  font-weight: 200 900;
+  font-display: block;
+}
+
+:root {
+  --ink: #0b0b0b;
+  --paper: #ffffff;
+  --acid: #dfff1f;
+  --sale: #ff4d1f;
+  --concrete: #e6e6e1;
+  --muted: #b9b9b2;
+  --display: Anton, Impact, sans-serif;
+  --sans: 'Space Grotesk', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: grid;
+  gap: 80px;
+  padding: 80px;
+  background: #555;
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.art {
+  position: relative;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--paper);
+  isolation: isolate;
+}
+
+.desktop {
+  width: 2400px;
+  height: 1000px;
+}
+
+.mobile {
+  width: 1080px;
+  height: 1440px;
+}
+
+.tile {
+  width: 1200px;
+  height: 1500px;
+}
+
+.strip {
+  width: 2400px;
+  height: 800px;
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Grão de filme por cima de tudo: dá textura às fotos ampliadas e ao chapado das cores. */
+.art::after {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  opacity: var(--grain, 0.55);
+  content: '';
+  pointer-events: none;
+}
+
+.title {
+  font: 400 var(--size, 280px) / 0.86 var(--display);
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+}
+
+.title span {
+  display: block;
+}
+
+.label {
+  font: 700 var(--size, 26px) / 1 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  width: fit-content;
+  padding: 14px 18px 12px;
+  background: var(--acid);
+  color: var(--ink);
+}
+
+.tag-line {
+  background: none;
+  box-shadow: inset 0 0 0 3px currentColor;
+  color: inherit;
+}
+
+.lead {
+  max-width: var(--measure, 760px);
+  font: 400 var(--size, 38px) / 1.38 var(--sans);
+}
+
+.lead b {
+  font-weight: 700;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  width: fit-content;
+  height: var(--height, 104px);
+  padding: 0 44px;
+  background: var(--acid);
+  color: var(--ink);
+  font: 700 var(--size, 32px) / 1 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.cta svg {
+  width: 1.4em;
+  height: 1.4em;
+}
+
+.cta-ink {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.cta-line {
+  background: none;
+  box-shadow: inset 0 0 0 4px currentColor;
+  color: inherit;
+}
+
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: 22px;
+  font: 400 var(--size, 92px) / 1 var(--display);
+}
+
+.price small {
+  font: 500 calc(var(--size, 92px) * 0.34) / 1.2 var(--sans);
+  letter-spacing: 0.02em;
+  opacity: 0.8;
+}
+
+.sticker {
+  position: absolute;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 6px;
+  width: var(--d, 260px);
+  height: var(--d, 260px);
+  border-radius: 50%;
+  background: var(--acid);
+  color: var(--ink);
+  text-align: center;
+  rotate: var(--r, -12deg);
+}
+
+.sticker b {
+  font: 400 calc(var(--d, 260px) * 0.42) / 0.8 var(--display);
+}
+
+.sticker span {
+  font: 700 calc(var(--d, 260px) * 0.085) / 1.1 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.tape {
+  position: absolute;
+  z-index: 30;
+  display: flex;
+  gap: 36px;
+  align-items: center;
+  width: max-content;
+  padding: 18px 0 16px;
+  background: var(--ink);
+  color: var(--acid);
+  font: 400 var(--size, 44px) / 1 var(--display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  rotate: var(--r, -6deg);
+}
+
+.tape i {
+  width: 0.6em;
+  height: 0.6em;
+  background: currentColor;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+
+.card {
+  position: absolute;
+  z-index: 10;
+  overflow: hidden;
+  background: var(--paper);
+  box-shadow: 0 0 0 var(--edge, 0) var(--paper);
+  rotate: var(--r, 0deg);
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.meta {
+  position: absolute;
+  z-index: 40;
+  font: 700 22px / 1 var(--sans);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.stack {
+  position: absolute;
+  z-index: 20;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+}

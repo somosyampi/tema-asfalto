@@ -2,3 +2,5 @@ node_modules/
 dist/
 .wrangler/
 *.tgz
+
+demo/banners/fotos/

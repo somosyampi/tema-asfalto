@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="pt-BR">
+  <meta charset="utf-8" />
+  <title>Principal 2 · Coleção Concreto</title>
+  <link rel="stylesheet" href="banners.css" />
+  <style>
+    .p2 {
+      --grain: 0.4;
+
+      background: var(--concrete);
+      color: var(--ink);
+    }
+
+    .p2 .ground {
+      opacity: 0.42;
+      filter: grayscale(1) contrast(0.7) brightness(1.3);
+      mix-blend-mode: multiply;
+    }
+
+    .p2 .tag {
+      background: var(--ink);
+      color: var(--acid);
+    }
+
+    .p2 .frames {
+      position: absolute;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--gap);
+    }
+
+    .p2 .frames figure {
+      position: relative;
+      overflow: hidden;
+      background: var(--ink);
+    }
+
+    .p2 .frames img {
+      filter: grayscale(1) contrast(1.12);
+    }
+
+    .p2 .frames figcaption {
+      position: absolute;
+      top: 0;
+      left: 0;
+      padding: 12px 16px 10px;
+      background: var(--ink);
+      color: var(--paper);
+      font: 700 24px / 1 var(--sans);
+      letter-spacing: 0.14em;
+    }
+
+    .p2 .lead b {
+      font-weight: 700;
+    }
+
+    .p2.desktop .frames {
+      --gap: 20px;
+
+      top: 110px;
+      right: 120px;
+      width: 1240px;
+      height: 780px;
+    }
+
+    .p2.desktop .stack {
+      top: 110px;
+      left: 120px;
+    }
+
+    .p2.desktop .tag {
+      margin-bottom: 64px;
+    }
+
+    .p2.desktop .title {
+      --size: 232px;
+
+      margin-bottom: 34px;
+    }
+
+    .p2.desktop .lead {
+      --size: 36px;
+      --measure: 780px;
+
+      margin-bottom: 46px;
+    }
+
+    .p2.desktop .sticker {
+      --d: 250px;
+      --r: 12deg;
+
+      top: 40px;
+      right: 70px;
+    }
+
+    .p2 .ruler {
+      position: absolute;
+      z-index: 15;
+      display: flex;
+      justify-content: space-between;
+      font: 700 22px / 1 var(--sans);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .p2.desktop .ruler {
+      right: 120px;
+      bottom: 52px;
+      width: 1240px;
+      padding-top: 16px;
+      border-top: 3px solid var(--ink);
+    }
+
+    .p2.mobile .frames {
+      --gap: 14px;
+
+      top: 72px;
+      left: 72px;
+      right: 72px;
+      height: 520px;
+    }
+
+    .p2.mobile .stack {
+      top: 650px;
+      left: 72px;
+      right: 72px;
+    }
+
+    .p2.mobile .tag {
+      --size: 30px;
+
+      margin-bottom: 52px;
+    }
+
+    .p2.mobile .title {
+      --size: 184px;
+
+      margin-bottom: 26px;
+    }
+
+    .p2.mobile .lead {
+      --size: 42px;
+      --measure: 930px;
+
+      margin-bottom: 36px;
+    }
+
+    .p2.mobile .cta {
+      --size: 36px;
+      --height: 112px;
+    }
+
+    .p2.mobile .sticker {
+      --d: 210px;
+      --r: 12deg;
+
+      top: 480px;
+      right: 52px;
+    }
+  </style>
+
+  <section class="art desktop p2" data-file="principal-2-computador">
+    <img class="fill ground" src="fotos/concreto-claro.jpg" alt="" />
+    <div class="frames">
+      <figure><img class="fill" src="fotos/tenis-faixa.jpg" alt="" style="object-position: 46% 50%" /><figcaption>01</figcaption></figure>
+      <figure><img class="fill" src="fotos/bola-asfalto.jpg" alt="" style="object-position: 62% 50%" /><figcaption>02</figcaption></figure>
+      <figure><img class="fill" src="fotos/tabela-basquete.jpg" alt="" style="object-position: 41% 50%" /><figcaption>03</figcaption></figure>
+    </div>
+    <div class="sticker"><b>24</b><span>peças<br />novas</span></div>
+    <div class="stack">
+      <span class="tag label">Nova coleção</span>
+      <h1 class="title"><span>Coleção</span><span>Concreto</span></h1>
+      <p class="lead">Moletom 480 g, cargo de sarja e tênis de lona em cinza, grafite e preto. <b>A partir de R$&nbsp;189,90.</b></p>
+      <span class="cta cta-ink">Ver a coleção <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 12h16M13 5l7 7-7 7" /></svg></span>
+    </div>
+    <p class="ruler"><span>Cinza</span><span>Grafite</span><span>Preto</span><span>Asfalto</span></p>
+  </section>
+
+  <section class="art mobile p2" data-file="principal-2-celular">
+    <img class="fill ground" src="fotos/concreto-claro.jpg" alt="" />
+    <div class="frames">
+      <figure><img class="fill" src="fotos/tenis-faixa.jpg" alt="" style="object-position: 46% 50%" /><figcaption>01</figcaption></figure>
+      <figure><img class="fill" src="fotos/bola-asfalto.jpg" alt="" style="object-position: 62% 50%" /><figcaption>02</figcaption></figure>
+      <figure><img class="fill" src="fotos/tabela-basquete.jpg" alt="" style="object-position: 41% 50%" /><figcaption>03</figcaption></figure>
+    </div>
+    <div class="sticker"><b>24</b><span>peças<br />novas</span></div>
+    <div class="stack">
+      <span class="tag label">Nova coleção</span>
+      <h1 class="title"><span>Coleção</span><span>Concreto</span></h1>
+      <p class="lead">Moletom, cargo e tênis de lona em cinza e preto. <b>A partir de R$&nbsp;189,90.</b></p>
+      <span class="cta cta-ink">Ver a coleção <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 12h16M13 5l7 7-7 7" /></svg></span>
+    </div>
+  </section>
+</html>

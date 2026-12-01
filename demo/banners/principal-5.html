@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pt-BR">
+  <meta charset="utf-8" />
+  <title>Principal 5 · Feito na rua</title>
+  <link rel="stylesheet" href="banners.css" />
+  <style>
+    .p5 .shot {
+      position: absolute;
+      z-index: 5;
+      overflow: hidden;
+    }
+
+    .p5 .shot img {
+      filter: saturate(0.7) contrast(1.06);
+    }
+
+    .p5 .shot::after {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgb(11 11 11 / 0.92), rgb(11 11 11 / 0) 48%);
+      content: '';
+    }
+
+    .p5 .edge {
+      position: absolute;
+      z-index: 4;
+      background: var(--acid);
+    }
+
+    .p5 .title em {
+      color: var(--acid);
+      font-style: normal;
+    }
+
+    .p5 .lead {
+      color: #d4d4cd;
+    }
+
+    .p5 .stats {
+      position: absolute;
+      z-index: 20;
+      display: flex;
+      gap: var(--gap, 72px);
+    }
+
+    .p5 .stats div {
+      display: grid;
+      gap: 10px;
+    }
+
+    .p5 .stats b {
+      font: 400 var(--num, 120px) / 0.86 var(--display);
+      color: var(--acid);
+    }
+
+    .p5 .stats span {
+      font: 700 var(--small, 22px) / 1.2 var(--sans);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .p5.desktop .shot,
+    .p5.desktop .edge {
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 1060px;
+      clip-path: polygon(0 0, 100% 0, 84% 100%, 0 100%);
+    }
+
+    .p5.desktop .edge {
+      width: 1094px;
+    }
+
+    .p5.desktop .shot img {
+      object-position: 50% 40%;
+    }
+
+    .p5.desktop .stats {
+      left: 120px;
+      bottom: 96px;
+    }
+
+    .p5.desktop .stack {
+      top: 150px;
+      left: 1130px;
+      right: 100px;
+    }
+
+    .p5.desktop .tag {
+      margin-bottom: 58px;
+    }
+
+    .p5.desktop .title {
+      --size: 212px;
+
+      margin-bottom: 36px;
+    }
+
+    .p5.desktop .lead {
+      --size: 36px;
+      --measure: 900px;
+
+      margin-bottom: 48px;
+    }
+
+    .p5.desktop .meta {
+      right: 64px;
+      bottom: 52px;
+    }
+
+    .p5.mobile .shot,
+    .p5.mobile .edge {
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 600px;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 86%);
+    }
+
+    .p5.mobile .edge {
+      height: 634px;
+    }
+
+    .p5.mobile .shot img {
+      object-position: 50% 30%;
+    }
+
+    .p5.mobile .stats {
+      --gap: 48px;
+      --num: 96px;
+      --small: 20px;
+
+      left: 72px;
+      top: 382px;
+    }
+
+    .p5.mobile .stack {
+      top: 664px;
+      left: 72px;
+      right: 72px;
+    }
+
+    .p5.mobile .tag {
+      --size: 30px;
+
+      margin-bottom: 50px;
+    }
+
+    .p5.mobile .title {
+      --size: 168px;
+
+      margin-bottom: 26px;
+    }
+
+    .p5.mobile .lead {
+      --size: 40px;
+      --measure: 930px;
+
+      margin-bottom: 36px;
+    }
+
+    .p5.mobile .cta {
+      --size: 36px;
+      --height: 112px;
+    }
+  </style>
+
+  <section class="art desktop p5" data-file="principal-5-computador">
+    <div class="edge"></div>
+    <div class="shot"><img class="fill" src="fotos/quadra-neblina.jpg" alt="" /></div>
+    <div class="stats">
+      <div><b>48</b><span>Drops</span></div>
+      <div><b>0</b><span>Reposições</span></div>
+      <div><b>100%</b><span>Produção local</span></div>
+    </div>
+    <div class="stack">
+      <span class="tag label">Desde 2019</span>
+      <h1 class="title"><span>Feito na rua.</span><span><em>Pra rua.</em></span></h1>
+      <p class="lead">Marca independente, produção pequena e peças numeradas. <b>Cada drop acontece uma vez só.</b></p>
+      <span class="cta cta-line">Conheça a marca <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 12h16M13 5l7 7-7 7" /></svg></span>
+    </div>
+    <p class="meta">Sem reposição · Sem atalho</p>
+  </section>
+
+  <section class="art mobile p5" data-file="principal-5-celular">
+    <div class="edge"></div>
+    <div class="shot"><img class="fill" src="fotos/quadra-neblina.jpg" alt="" /></div>
+    <div class="stats">
+      <div><b>48</b><span>Drops</span></div>
+      <div><b>0</b><span>Reposições</span></div>
+      <div><b>100%</b><span>Local</span></div>
+    </div>
+    <div class="stack">
+      <span class="tag label">Desde 2019</span>
+      <h1 class="title"><span>Feito na rua.</span><span><em>Pra rua.</em></span></h1>
+      <p class="lead">Produção pequena, peças numeradas. <b>Cada drop acontece uma vez só.</b></p>
+      <span class="cta cta-line">Conheça a marca <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 12h16M13 5l7 7-7 7" /></svg></span>
+    </div>
+  </section>
+</html>
