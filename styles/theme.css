@@ -4238,9 +4238,14 @@ button.gallery-main:enabled {
   padding-top: clamp(28px, 4vw, 48px);
 }
 
-.tab-reviews:not(:checked) ~ .reviews,
+/* Ir para #avaliacoes (o link da nota) não troca o rádio: a seção alvo aparece mesmo com a aba de dúvidas marcada. */
+.tab-reviews:not(:checked) ~ .reviews:not(:target),
 .tab-questions:not(:checked) ~ .questions {
   display: none;
+}
+
+.reviews {
+  scroll-margin-top: 120px;
 }
 
 .reviews-summary {
