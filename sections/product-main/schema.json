@@ -42,24 +42,6 @@
       "default": true
     },
     {
-      "id": "gallery",
-      "type": "select",
-      "label": "Miniaturas das fotos",
-      "group": "Fotos",
-      "options": [
-        {
-          "value": "side",
-          "label": "Ao lado"
-        },
-        {
-          "value": "below",
-          "label": "Embaixo"
-        }
-      ],
-      "default": "side",
-      "display": "buttons"
-    },
-    {
       "id": "add_label",
       "type": "text",
       "label": "Texto do botão de compra",

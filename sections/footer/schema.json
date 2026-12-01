@@ -14,21 +14,11 @@
       "help": "Vazio, vale a descrição da loja."
     },
     {
-      "id": "wordmark",
-      "type": "boolean",
-      "label": "Nome da loja gigante",
-      "group": "Marca",
-      "default": true
-    },
-    {
       "id": "wordmark_text",
       "type": "text",
-      "label": "Texto da marca",
-      "help": "Vazio, vale o nome da loja.",
-      "group": "Marca",
-      "visible_if": {
-        "wordmark": true
-      }
+      "label": "Texto da marca gigante",
+      "help": "No estilo de rodapé Marca gigante, das configurações do tema. Vazio, vale o nome da loja.",
+      "group": "Marca"
     },
     {
       "id": "payments",

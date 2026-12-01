@@ -54,6 +54,14 @@
           "label": "Blocos"
         },
         {
+          "value": "rail",
+          "label": "Carrossel"
+        },
+        {
+          "value": "circles",
+          "label": "Círculos"
+        },
+        {
           "value": "list",
           "label": "Lista gigante"
         },
@@ -63,7 +71,7 @@
         }
       ],
       "default": "tiles",
-      "display": "buttons"
+      "display": "dropdown"
     },
     {
       "id": "columns",
@@ -71,10 +79,14 @@
       "label": "Por linha no computador",
       "group": "Layout",
       "visible_if": {
-        "layout": "tiles"
+        "layout": [
+          "tiles",
+          "rail",
+          "circles"
+        ]
       },
       "min": 2,
-      "max": 6,
+      "max": 8,
       "step": 1,
       "default": 4
     },
@@ -84,7 +96,10 @@
       "label": "Formato da imagem",
       "group": "Layout",
       "visible_if": {
-        "layout": "tiles"
+        "layout": [
+          "tiles",
+          "rail"
+        ]
       },
       "options": [
         {

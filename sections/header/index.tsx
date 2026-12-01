@@ -15,7 +15,14 @@ export default function Header({ settings, store, model }: Props) {
   const promotions = settings.promotions ? store.promotions : []
 
   return (
-    <header className="header" data-logo={global.logo_position as string} data-menu={global.menu_style as string} data-sticky={global.header_sticky === false ? undefined : ''}>
+    <header
+      className="header"
+      data-logo={global.logo_position as string}
+      data-menu={global.menu_style as string}
+      data-mobile={global.mobile_menu as string}
+      data-sticky={global.header_sticky === false ? undefined : ''}
+      data-transparent={global.header_transparent ? '' : undefined}
+    >
       <div className="bar">
         <button className="icon-button menu-open" popoverTarget="menu" aria-label="Abrir menu">
           <MenuIcon />

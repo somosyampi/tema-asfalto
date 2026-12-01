@@ -8,8 +8,9 @@ arquivo, como trabalhar no tema.
 
 - `theme.json`: nome, versão (semver), os hosts externos que as seções usam e o `catalog`, com o que o catálogo de
   temas mostra: descrição, destaques, novidades da versão, imagens de `public/catalogo/` e a loja de demonstração.
-- `config/`: as configurações globais (`settings_schema.json`) e os presets. As que mudam o desenho de uma vez
-  (estilo dos botões, dos cards, do cabeçalho) vivem aqui, para os presets poderem trocá-las.
+- `config/`: as configurações globais (`settings_schema.json`) e os presets. Os estilos que mudam o desenho de
+  uma vez (cabeçalho, sacola, rodapé, botões, cards, galeria do produto e filtros) vivem aqui, e não nas
+  seções, porque um preset só grava configurações globais.
 - `sections/<nome>/`: o `schema.json`, que é o que o editor mostra, e o `index.tsx`, com o HTML da seção, que
   recebe as `SectionProps` do núcleo. Toda seção tem o seu `index.tsx`, inclusive cabeçalho, rodapé, vitrine e
   produto.

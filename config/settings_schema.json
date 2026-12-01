@@ -215,10 +215,28 @@
       },
       {
         "value": "drawer",
-        "label": "Num painel"
+        "label": "Mínimo, num painel"
       }
     ],
     "default": "inline",
+    "display": "dropdown",
+    "group": "Cabeçalho"
+  },
+  {
+    "id": "mobile_menu",
+    "type": "select",
+    "label": "Menu no celular",
+    "options": [
+      {
+        "value": "full",
+        "label": "Tela cheia"
+      },
+      {
+        "value": "drawer",
+        "label": "Gaveta lateral"
+      }
+    ],
+    "default": "full",
     "display": "buttons",
     "group": "Cabeçalho"
   },
@@ -228,6 +246,25 @@
     "label": "Fixo no topo ao rolar",
     "default": true,
     "group": "Cabeçalho"
+  },
+  {
+    "id": "header_transparent",
+    "type": "boolean",
+    "label": "Transparente sobre o banner principal",
+    "help": "Na página inicial que começa pelo banner principal, de preferência com o texto na imagem. Ao rolar, o cabeçalho ganha o fundo de novo.",
+    "default": false,
+    "group": "Cabeçalho"
+  },
+  {
+    "id": "header_overlay_text",
+    "type": "color",
+    "label": "Texto sobre o banner",
+    "visible_if": {
+      "header_transparent": true
+    },
+    "default": "#ffffff",
+    "group": "Cabeçalho",
+    "css": "--header-overlay-ink"
   },
   {
     "id": "logo_width",
@@ -279,6 +316,29 @@
     "default": "#0b0b0b",
     "group": "Barra de aviso",
     "css": "--notice-ink"
+  },
+  {
+    "id": "footer_layout",
+    "type": "select",
+    "label": "Estilo",
+    "help": "Marca gigante: o nome da loja ocupa a largura da página. Mínimo: tudo centralizado, em poucas linhas.",
+    "options": [
+      {
+        "value": "wordmark",
+        "label": "Marca gigante"
+      },
+      {
+        "value": "columns",
+        "label": "Colunas"
+      },
+      {
+        "value": "minimal",
+        "label": "Mínimo"
+      }
+    ],
+    "default": "wordmark",
+    "display": "buttons",
+    "group": "Rodapé"
   },
   {
     "id": "footer_background",
@@ -725,6 +785,74 @@
     "group": "Card de produto"
   },
   {
+    "id": "product_gallery",
+    "type": "select",
+    "label": "Fotos",
+    "help": "A grade mostra todas as fotos de uma vez no computador, e cada uma amplia ao clicar; no celular, as fotos seguem com miniaturas.",
+    "options": [
+      {
+        "value": "side",
+        "label": "Miniaturas ao lado"
+      },
+      {
+        "value": "below",
+        "label": "Miniaturas embaixo"
+      },
+      {
+        "value": "grid",
+        "label": "Grade"
+      }
+    ],
+    "default": "side",
+    "display": "dropdown",
+    "group": "Página de produto"
+  },
+  {
+    "id": "product_info",
+    "type": "select",
+    "label": "Descrição, detalhes e entrega",
+    "options": [
+      {
+        "value": "accordion",
+        "label": "Acordeão"
+      },
+      {
+        "value": "tabs",
+        "label": "Abas"
+      }
+    ],
+    "default": "accordion",
+    "display": "buttons",
+    "group": "Página de produto"
+  },
+  {
+    "id": "listing_filters",
+    "type": "select",
+    "label": "Filtros",
+    "help": "Nas categorias, coleções, promoções e na busca. No celular, os filtros abrem sempre num painel.",
+    "options": [
+      {
+        "value": "drawer",
+        "label": "Num painel"
+      },
+      {
+        "value": "sidebar",
+        "label": "Na lateral"
+      },
+      {
+        "value": "top",
+        "label": "Numa barra no topo"
+      },
+      {
+        "value": "hidden",
+        "label": "Esconder"
+      }
+    ],
+    "default": "drawer",
+    "display": "dropdown",
+    "group": "Vitrine"
+  },
+  {
     "id": "motion",
     "type": "boolean",
     "label": "Animações ao rolar a página",
@@ -736,15 +864,19 @@
     "id": "cart_layout",
     "type": "select",
     "label": "Formato",
-    "help": "Lateral abre de lado, melhor no celular; flutuante desce do ícone da sacola.",
+    "help": "A gaveta abre de lado, melhor no celular; a janela abre no meio da tela; sob a sacola desce do ícone, compacta.",
     "options": [
       {
         "value": "drawer",
-        "label": "Lateral"
+        "label": "Gaveta lateral"
+      },
+      {
+        "value": "modal",
+        "label": "Janela no centro"
       },
       {
         "value": "dropdown",
-        "label": "Flutuante"
+        "label": "Sob a sacola"
       }
     ],
     "default": "drawer",

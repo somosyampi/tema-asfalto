@@ -20,10 +20,22 @@ $ yampi theme push -m "Troca a data do drop"
 - Seções de uso geral: banner principal, banners, carrossel de imagens, vitrine de coleção, produtos em
   destaque, categorias, imagem com texto, texto, chamada promocional, depoimentos, perguntas frequentes,
   benefícios e vídeo.
-- Três presets: Ácido (preto, branco e amarelo ácido), Concreto (cinza, laranja e grade de linhas) e Neon
-  (fundo escuro, magenta e títulos largos).
-- Configurações globais de cores, tipografia, botões, cabeçalho, cards de produto, layout, animações e
-  carrinho; em cada seção, o formato, as cores e o espaço em volta.
+- Estilos de verdade em cada parte da loja:
+  - cabeçalho com o menu na barra, abaixo dela ou só num painel, logo à esquerda ou no centro, fixo ao rolar,
+    transparente sobre o banner principal e menu do celular em tela cheia ou em gaveta;
+  - sacola em gaveta, numa janela no centro ou sob o ícone;
+  - rodapé com marca gigante, em colunas ou mínimo;
+  - card de produto em bloco, com contorno ou com etiqueta de preço;
+  - página de produto com miniaturas ao lado, embaixo ou com as fotos em grade, e informações em acordeão ou
+    abas;
+  - filtros num painel, na lateral ou numa barra no topo;
+  - banner principal com o texto na imagem, ao lado dela ou só a imagem, e categorias em blocos, carrossel,
+    círculos, lista ou etiquetas.
+- Três presets que combinam cores, fontes e esses estilos: Ácido (preto, branco e amarelo ácido), Concreto
+  (cinza, laranja, grade de linhas, menu abaixo da barra e sacola no centro) e Neon (fundo escuro, magenta,
+  títulos largos, menu num painel e fotos em grade).
+- Configurações globais de cores, tipografia, botões, layout, animações e de cada um desses estilos; em cada
+  seção, o formato, as cores e o espaço em volta.
 
 ## Fontes
 

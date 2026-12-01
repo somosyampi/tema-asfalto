@@ -38,7 +38,8 @@ export function ListingView({ store, listing, settings, global, empty, after }: 
   const siblings = settings.show_subcategories ? (parent?.children?.data ?? []) : []
   const trail: Crumb[] = found?.parent ? [{ name: found.parent.name, href: `/${found.parent.slug}` }] : []
   const sorts: [Sort | undefined, string][] = [[undefined, 'Destaques'], ...ORDER.filter((sort) => settings[`sort_${sort}`] !== false).map((sort): [Sort, string] => [sort, SORTS[sort]])]
-  const shown = settings.filters === 'hidden' ? [] : facets
+  const filters = String(global.listing_filters ?? 'drawer')
+  const shown = filters === 'hidden' ? [] : facets
   const filtering = Object.values(state.filters ?? {}).flat().length
   const options: CardOptions = cardOptions(global, { sizes: `(min-width: 1100px) ${Math.round(80 / settings.columns)}vw, (min-width: 700px) 32vw, ${Math.round(96 / settings.columns_mobile)}vw` })
 
@@ -46,7 +47,7 @@ export function ListingView({ store, listing, settings, global, empty, after }: 
     <div
       className="listing"
       data-align={settings.title_align}
-      data-filters={shown.length ? settings.filters : undefined}
+      data-filters={shown.length ? filters : undefined}
       style={{ '--columns': settings.columns, '--columns-mobile': settings.columns_mobile } as CSSProperties}
     >
       <header className="listing-head">

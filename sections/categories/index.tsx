@@ -24,13 +24,23 @@ export default function Categories({ settings, store }: Props) {
 
   return (
     <section {...rest} data-layout={layout} style={{ ...style, '--columns': settings.columns, '--ratio': settings.ratio } as CSSProperties}>
-      <Head eyebrow={settings.eyebrow} title={settings.title} />
+      <Head eyebrow={settings.eyebrow} title={settings.title} align={layout === 'circles' ? 'center' : undefined} />
       <ul className="categories-list">
         {list.map((category, index) => (
           <li key={category.id}>
             <Link href={category.href}>
               {layout !== 'chips' && (
-                <span className="category-cover">{category.cover && <Image src={category.cover} alt="" fill sizes={layout === 'list' ? '240px' : `(min-width: 900px) ${Math.round(90 / settings.columns)}vw, 45vw`} />}</span>
+                <span className="category-cover">
+                  {category.cover ? (
+                    <Image src={category.cover} alt="" fill sizes={layout === 'list' ? '240px' : `(min-width: 900px) ${Math.round(90 / settings.columns)}vw, 45vw`} />
+                  ) : (
+                    layout === 'circles' && (
+                      <span className="category-initial" aria-hidden="true">
+                        {category.name.charAt(0)}
+                      </span>
+                    )
+                  )}
+                </span>
               )}
               {layout === 'list' && (
                 <span className="category-index" aria-hidden="true">

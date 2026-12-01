@@ -1,5 +1,6 @@
 import { Accordion } from '@yampi/store-components/accordion'
 import { Crumbs } from '@yampi/store-components/crumbs'
+import { CloseIcon } from '@yampi/store-components/icons'
 import { JsonLd } from '@yampi/store-components/json-ld'
 import { KitOffer } from '@yampi/store-components/kit'
 import { plain } from '@yampi/store-components/lib/format'
@@ -8,18 +9,87 @@ import { productSchema } from '@yampi/store-components/lib/schema'
 import { ProductView } from '@yampi/store-components/product-view'
 import { Prose } from '@yampi/store-components/prose'
 import { Video } from '@yampi/store-components/video'
-import type { CSSProperties } from 'react'
+import { Fragment, type CSSProperties, type ReactNode } from 'react'
 import { lines, type Props } from '../../src/shared'
+import Image from '../../src/shims/image'
 import Link from '../../src/shims/link'
 
 const PHOTO_SIZES = '(min-width: 900px) 50vw, 100vw'
 const THUMB = { width: 72, height: 90 }
 const KIT_LABELS = { add: 'Adicionar kit à sacola' }
 
+type Panel = { id: string; title: string; open?: boolean; content: ReactNode }
+
+// Abas de rádio, sem JavaScript: cada rádio marcado mostra o painel de mesma posição.
+function InfoTabs({ panels }: { panels: Panel[] }) {
+  return (
+    <div className="info-tabs">
+      {panels.map((panel, index) => (
+        <Fragment key={panel.id}>
+          <input type="radio" name="informacoes" id={`info-${panel.id}`} defaultChecked={index === 0} />
+          <label htmlFor={`info-${panel.id}`}>{panel.title}</label>
+        </Fragment>
+      ))}
+      {panels.map((panel) => (
+        <section key={panel.id} className="info-panel" aria-label={panel.title}>
+          {panel.content}
+        </section>
+      ))}
+    </div>
+  )
+}
+
+// No computador, todas as fotos de uma vez; cada uma amplia num popover. A primeira tem os mesmos `sizes` da foto da
+// ProductView, então o navegador baixa uma vez só a imagem que as duas mostram.
+function PhotoGrid({ name, images }: { name: string; images: { url: string }[] }) {
+  return (
+    <ul className="photo-grid" aria-label={`Fotos de ${name}`}>
+      {images.map((image, index) => (
+        <li key={image.url}>
+          <button popoverTarget={`foto-${index}`} aria-label={`Ampliar a foto ${index + 1} de ${images.length}`}>
+            <Image src={image.url} alt={index ? '' : name} fill sizes={index ? '(min-width: 900px) 25vw, 100vw' : PHOTO_SIZES} loading={index ? 'lazy' : 'eager'} />
+          </button>
+          <div id={`foto-${index}`} popover="auto" className="photo-zoom">
+            <Image src={image.url} alt={name} fill sizes="100vw" loading="lazy" />
+            <button className="icon-button" popoverTarget={`foto-${index}`} popoverTargetAction="hide" aria-label="Fechar a foto">
+              <CloseIcon />
+            </button>
+          </div>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 export default function ProductMain({ settings, store, model }: Props) {
   if (model.page !== 'product') return null
   const { product, siteUrl } = model
   const perks = lines(settings.perks)
+  const gallery = String(model.settings.product_gallery ?? 'side')
+  const panels: Panel[] = [
+    ...(product.description ? [{ id: 'descricao', title: 'Descrição', open: settings.description_open, content: <Prose html={product.description} /> }] : []),
+    ...(settings.show_specifications && product.specifications ? [{ id: 'detalhes', title: 'Detalhes', content: <Prose html={product.specifications} /> }] : []),
+    ...(settings.show_shipping
+      ? [
+          {
+            id: 'entrega',
+            title: 'Entrega e trocas',
+            content: (
+              <div className="prose">
+                <p>O frete e o prazo de entrega são calculados no checkout, a partir do seu CEP.</p>
+                <ul>
+                  {store.pages.map((page) => (
+                    <li key={page.slug}>
+                      <a href={`/atendimento/${page.slug}`}>{page.name}</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ),
+          },
+        ]
+      : []),
+  ]
   const labels = {
     add: settings.add_label || 'Adicionar à sacola',
     lowStock_one: 'Últimas peças: resta {count}',
@@ -27,7 +97,7 @@ export default function ProductMain({ settings, store, model }: Props) {
   }
 
   return (
-    <div className="product-page" data-gallery={settings.gallery} style={{ '--name-length': product.name.length } as CSSProperties}>
+    <div className="product-page" data-gallery={gallery} style={{ '--name-length': product.name.length } as CSSProperties}>
       <JsonLd
         data={productSchema({
           id: product.id,
@@ -45,6 +115,7 @@ export default function ProductMain({ settings, store, model }: Props) {
         })}
       />
       {settings.show_breadcrumbs && <Crumbs trail={product.trail} current={product.name} siteUrl={siteUrl} />}
+      {gallery === 'grid' && product.images.length > 0 && <PhotoGrid name={product.name} images={product.images} />}
 
       <ProductView
         name={product.name}
@@ -79,29 +150,14 @@ export default function ProductMain({ settings, store, model }: Props) {
         )}
         {settings.show_kits && product.kits.map((kit) => <KitOffer key={kit.id} kit={kit} labels={KIT_LABELS} />)}
         {settings.show_video && product.video && <Video url={product.video} title={`Vídeo de ${product.name}`} sizes={PHOTO_SIZES} />}
-        {product.description && (
-          <Accordion title="Descrição" open={settings.description_open}>
-            <Prose html={product.description} />
-          </Accordion>
-        )}
-        {settings.show_specifications && product.specifications && (
-          <Accordion title="Detalhes">
-            <Prose html={product.specifications} />
-          </Accordion>
-        )}
-        {settings.show_shipping && (
-          <Accordion title="Entrega e trocas">
-            <div className="prose">
-              <p>O frete e o prazo de entrega são calculados no checkout, a partir do seu CEP.</p>
-              <ul>
-                {store.pages.map((page) => (
-                  <li key={page.slug}>
-                    <a href={`/atendimento/${page.slug}`}>{page.name}</a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Accordion>
+        {model.settings.product_info === 'tabs' && panels.length > 1 ? (
+          <InfoTabs panels={panels} />
+        ) : (
+          panels.map((panel) => (
+            <Accordion key={panel.id} title={panel.title} open={panel.open}>
+              {panel.content}
+            </Accordion>
+          ))
         )}
       </ProductView>
     </div>
