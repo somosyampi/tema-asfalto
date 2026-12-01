@@ -2,7 +2,8 @@ import { CartButton } from '@yampi/store-components/cart'
 import { CloseIcon, MenuIcon } from '@yampi/store-components/icons'
 import { toRoute } from '@yampi/store-components/lib/routes'
 import { SearchBox } from '@yampi/store-components/search'
-import type { Props, Settings } from '../../src/shared'
+import type { CSSProperties } from 'react'
+import { fontAdvance, type Props, type Settings } from '../../src/shared'
 import Image from '../../src/shims/image'
 import Link from '../../src/shims/link'
 
@@ -20,7 +21,7 @@ export default function Header({ settings, store, model }: Props) {
           <MenuIcon />
         </button>
 
-        <Link href="/" className="logo">
+        <Link href="/" className="logo" style={{ '--chars': store.name.length, '--advance': fontAdvance(global.font_display) } as CSSProperties}>
           {store.logo_url ? <Image src={store.logo_url} alt={store.name} fill sizes="280px" loading="eager" /> : store.name}
         </Link>
 

@@ -2,7 +2,7 @@ import { Payments } from '@yampi/store-components/payments'
 import { RichText } from '@yampi/store-components/rich-text'
 import { whatsappUrl } from '@yampi/store-components/topbar'
 import type { CSSProperties } from 'react'
-import type { Props } from '../../src/shared'
+import { fontAdvance, type Props } from '../../src/shared'
 import Link from '../../src/shims/link'
 
 const NETWORKS: [string, string][] = [
@@ -15,9 +15,6 @@ const NETWORKS: [string, string][] = [
 ]
 
 const cnpj = (digits: string) => digits.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, '$1.$2.$3/$4-$5')
-
-// A largura média de uma letra maiúscula, em em, de cada fonte de títulos: o nome gigante ocupa a linha sem vazar.
-const advance = (font: unknown) => (/Unbounded/.test(String(font)) ? 0.92 : /Anton|Impact/.test(String(font)) ? 0.45 : 0.68)
 
 export default function Footer({ settings, store, model }: Props) {
   const { company } = store
@@ -114,7 +111,7 @@ export default function Footer({ settings, store, model }: Props) {
         </p>
       </div>
       {settings.wordmark && (
-        <p className="wordmark" aria-hidden="true" style={{ '--chars': Math.max(4, mark.length), '--advance': advance(model.settings.font_display) } as CSSProperties}>
+        <p className="wordmark" aria-hidden="true" style={{ '--chars': Math.max(4, mark.length), '--advance': fontAdvance(model.settings.font_display) } as CSSProperties}>
           {mark}
         </p>
       )}

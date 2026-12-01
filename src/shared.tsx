@@ -15,6 +15,9 @@ export function Hint({ children }: { children: ReactNode }) {
   return <p className="hint">{children}</p>
 }
 
+// A largura média de uma letra maiúscula, em em, de cada fonte de títulos: o nome da loja cabe na linha sem vazar.
+export const fontAdvance = (font: unknown) => (/Unbounded/.test(String(font)) ? 0.92 : /Anton|Impact/.test(String(font)) ? 0.45 : 0.68)
+
 export const lines = (text: string | null) => (text ?? '').split('\n').map((line) => line.trim()).filter(Boolean)
 export const pad = (number: number) => String(number).padStart(2, '0')
 
