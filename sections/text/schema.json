@@ -1,0 +1,179 @@
+{
+  "name": "Texto",
+  "icon": "text-box",
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "search",
+    "page"
+  ],
+  "groups": [
+    "footer"
+  ],
+  "settings": [
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo",
+      "group": "Textos"
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Título",
+      "group": "Textos"
+    },
+    {
+      "id": "text",
+      "type": "richtext",
+      "label": "Texto",
+      "group": "Textos",
+      "default": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "Use este espaço para contar a história da sua marca, explicar como funcionam as trocas ou dar um recado aos seus clientes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cta_label",
+      "type": "text",
+      "label": "Botão: texto",
+      "help": "Vazio, o botão não aparece.",
+      "group": "Botões"
+    },
+    {
+      "id": "cta_link",
+      "type": "url",
+      "label": "Botão: link",
+      "group": "Botões",
+      "default": "/"
+    },
+    {
+      "id": "align",
+      "type": "select",
+      "label": "Alinhamento",
+      "group": "Layout",
+      "options": [
+        {
+          "value": "start",
+          "label": "Esquerda"
+        },
+        {
+          "value": "center",
+          "label": "Centro"
+        }
+      ],
+      "default": "center",
+      "display": "buttons"
+    },
+    {
+      "id": "size",
+      "type": "select",
+      "label": "Tamanho do texto",
+      "help": "Manchete deixa o texto grande, na fonte dos títulos.",
+      "group": "Layout",
+      "options": [
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "statement",
+          "label": "Manchete"
+        }
+      ],
+      "default": "normal",
+      "display": "buttons"
+    },
+    {
+      "id": "narrow",
+      "type": "boolean",
+      "label": "Largura reduzida",
+      "group": "Layout",
+      "default": true
+    },
+    {
+      "id": "tone",
+      "type": "select",
+      "label": "Cores",
+      "help": "Acento e invertidas usam as cores do tema; personalizadas, as duas abaixo.",
+      "group": "Cores",
+      "options": [
+        {
+          "value": "default",
+          "label": "As da página"
+        },
+        {
+          "value": "surface",
+          "label": "Superfície"
+        },
+        {
+          "value": "accent",
+          "label": "Acento"
+        },
+        {
+          "value": "invert",
+          "label": "Invertidas"
+        },
+        {
+          "value": "custom",
+          "label": "Personalizadas"
+        }
+      ],
+      "default": "default",
+      "display": "dropdown"
+    },
+    {
+      "id": "background_color",
+      "type": "color",
+      "label": "Fundo",
+      "group": "Cores",
+      "visible_if": {
+        "tone": "custom"
+      },
+      "default": "#0b0b0b"
+    },
+    {
+      "id": "text_color",
+      "type": "color",
+      "label": "Texto",
+      "group": "Cores",
+      "visible_if": {
+        "tone": "custom"
+      },
+      "default": "#ffffff"
+    },
+    {
+      "id": "spacing",
+      "type": "select",
+      "label": "Espaço em volta",
+      "group": "Layout",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "normal",
+      "display": "buttons"
+    }
+  ]
+}

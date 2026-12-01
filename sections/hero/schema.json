@@ -1,0 +1,232 @@
+{
+  "name": "Banner principal",
+  "icon": "principal-banner",
+  "pages": [
+    "home",
+    "listing",
+    "page"
+  ],
+  "limit": 1,
+  "settings": [
+    {
+      "id": "banners",
+      "type": "banners",
+      "label": "Imagem",
+      "help": "Vazio, o banner mostra só o texto, sobre a cor escolhida.",
+      "max": 1
+    },
+    {
+      "id": "layout",
+      "type": "select",
+      "label": "Formato",
+      "group": "Layout",
+      "options": [
+        {
+          "value": "overlay",
+          "label": "Texto na imagem"
+        },
+        {
+          "value": "split",
+          "label": "Texto ao lado"
+        },
+        {
+          "value": "image",
+          "label": "Só a imagem"
+        }
+      ],
+      "default": "split",
+      "display": "buttons"
+    },
+    {
+      "id": "position",
+      "type": "select",
+      "label": "Posição do texto",
+      "group": "Layout",
+      "visible_if": {
+        "layout": "overlay"
+      },
+      "options": [
+        {
+          "value": "start",
+          "label": "Esquerda"
+        },
+        {
+          "value": "center",
+          "label": "Centro"
+        },
+        {
+          "value": "end",
+          "label": "Direita"
+        }
+      ],
+      "default": "start",
+      "display": "buttons"
+    },
+    {
+      "id": "flip",
+      "type": "boolean",
+      "label": "Imagem à esquerda",
+      "group": "Layout",
+      "visible_if": {
+        "layout": "split"
+      },
+      "default": false
+    },
+    {
+      "id": "height",
+      "type": "select",
+      "label": "Altura",
+      "group": "Layout",
+      "options": [
+        {
+          "value": "auto",
+          "label": "A da imagem"
+        },
+        {
+          "value": "tall",
+          "label": "Alta"
+        },
+        {
+          "value": "screen",
+          "label": "Tela cheia"
+        }
+      ],
+      "default": "tall",
+      "display": "buttons"
+    },
+    {
+      "id": "size",
+      "type": "select",
+      "label": "Tamanho do título",
+      "group": "Layout",
+      "options": [
+        {
+          "value": "large",
+          "label": "Grande"
+        },
+        {
+          "value": "huge",
+          "label": "Gigante"
+        }
+      ],
+      "default": "huge",
+      "display": "buttons"
+    },
+    {
+      "id": "scrim",
+      "type": "number",
+      "label": "Escurecer a imagem (%)",
+      "group": "Layout",
+      "visible_if": {
+        "layout": "overlay"
+      },
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "default": 35
+    },
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo",
+      "group": "Textos",
+      "default": "Drop 01 · Nova coleção"
+    },
+    {
+      "id": "title",
+      "type": "textarea",
+      "label": "Título",
+      "help": "Cada linha do texto é uma linha do título.",
+      "group": "Textos",
+      "default": "Direto\nda rua"
+    },
+    {
+      "id": "text",
+      "type": "textarea",
+      "label": "Texto",
+      "group": "Textos",
+      "default": "Peças novas toda semana, em edição limitada. Garanta a sua antes que acabe."
+    },
+    {
+      "id": "cta_label",
+      "type": "text",
+      "label": "Botão principal: texto",
+      "help": "Vazio, o botão não aparece.",
+      "group": "Botões",
+      "default": "Comprar agora"
+    },
+    {
+      "id": "cta_link",
+      "type": "url",
+      "label": "Botão principal: link",
+      "group": "Botões",
+      "default": "/"
+    },
+    {
+      "id": "cta2_label",
+      "type": "text",
+      "label": "Segundo botão: texto",
+      "help": "Vazio, o botão não aparece.",
+      "group": "Botões",
+      "default": "Ver lançamentos"
+    },
+    {
+      "id": "cta2_link",
+      "type": "url",
+      "label": "Segundo botão: link",
+      "group": "Botões",
+      "default": "/"
+    },
+    {
+      "id": "tone",
+      "type": "select",
+      "label": "Cores",
+      "help": "Acento e invertidas usam as cores do tema; personalizadas, as duas abaixo.",
+      "group": "Cores",
+      "options": [
+        {
+          "value": "default",
+          "label": "As da página"
+        },
+        {
+          "value": "surface",
+          "label": "Superfície"
+        },
+        {
+          "value": "accent",
+          "label": "Acento"
+        },
+        {
+          "value": "invert",
+          "label": "Invertidas"
+        },
+        {
+          "value": "custom",
+          "label": "Personalizadas"
+        }
+      ],
+      "default": "accent",
+      "display": "dropdown"
+    },
+    {
+      "id": "background_color",
+      "type": "color",
+      "label": "Fundo",
+      "group": "Cores",
+      "visible_if": {
+        "tone": "custom"
+      },
+      "default": "#0b0b0b"
+    },
+    {
+      "id": "text_color",
+      "type": "color",
+      "label": "Texto",
+      "group": "Cores",
+      "visible_if": {
+        "tone": "custom"
+      },
+      "default": "#ffffff"
+    }
+  ]
+}

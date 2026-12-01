@@ -1,0 +1,65 @@
+{
+  "name": "Cabeçalho",
+  "icon": "header",
+  "pages": [],
+  "groups": [
+    "header"
+  ],
+  "static": true,
+  "settings": [
+    {
+      "id": "promotions",
+      "type": "boolean",
+      "label": "Promoções no menu",
+      "help": "Quando a loja tem promoções ativas.",
+      "group": "Menu",
+      "default": true
+    },
+    {
+      "id": "links",
+      "type": "list",
+      "label": "Links extras",
+      "group": "Menu",
+      "max": 6,
+      "fields": [
+        {
+          "id": "label",
+          "type": "text",
+          "label": "Texto"
+        },
+        {
+          "id": "link",
+          "type": "url",
+          "label": "Link"
+        },
+        {
+          "id": "highlight",
+          "type": "boolean",
+          "label": "Destacar",
+          "default": false
+        }
+      ]
+    },
+    {
+      "id": "search_placeholder",
+      "type": "text",
+      "label": "Texto do campo",
+      "group": "Busca",
+      "default": "Buscar"
+    },
+    {
+      "id": "search_complete",
+      "type": "boolean",
+      "label": "Sugestões enquanto digita",
+      "group": "Busca",
+      "default": true
+    },
+    {
+      "id": "search_popular",
+      "type": "boolean",
+      "label": "Mais buscados ao clicar no campo",
+      "group": "Busca",
+      "default": true
+    }
+  ]
+}

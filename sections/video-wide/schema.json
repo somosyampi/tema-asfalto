@@ -1,0 +1,109 @@
+{
+  "name": "Vídeo de ponta a ponta",
+  "icon": "youtube",
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "page"
+  ],
+  "settings": [
+    {
+      "id": "url",
+      "type": "url",
+      "label": "Link do vídeo no YouTube"
+    },
+    {
+      "id": "banners",
+      "type": "banners",
+      "label": "Capa",
+      "help": "Vazio, vale a capa do próprio vídeo.",
+      "max": 1
+    },
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo",
+      "group": "Textos",
+      "default": "Campanha"
+    },
+    {
+      "id": "title",
+      "type": "textarea",
+      "label": "Título",
+      "help": "Cada linha do texto é uma linha do título.",
+      "group": "Textos",
+      "default": "Filmado\nna rua"
+    },
+    {
+      "id": "text",
+      "type": "textarea",
+      "label": "Texto",
+      "group": "Textos"
+    },
+    {
+      "id": "cta_label",
+      "type": "text",
+      "label": "Botão: texto",
+      "help": "Vazio, o botão não aparece.",
+      "group": "Botões"
+    },
+    {
+      "id": "cta_link",
+      "type": "url",
+      "label": "Botão: link",
+      "group": "Botões",
+      "default": "/"
+    },
+    {
+      "id": "height",
+      "type": "select",
+      "label": "Formato",
+      "group": "Layout",
+      "options": [
+        {
+          "value": "16 / 9",
+          "label": "16:9"
+        },
+        {
+          "value": "21 / 9",
+          "label": "Cinema"
+        },
+        {
+          "value": "screen",
+          "label": "Tela cheia"
+        }
+      ],
+      "default": "21 / 9",
+      "display": "buttons"
+    },
+    {
+      "id": "align",
+      "type": "select",
+      "label": "Posição do texto",
+      "group": "Layout",
+      "options": [
+        {
+          "value": "start",
+          "label": "Esquerda"
+        },
+        {
+          "value": "center",
+          "label": "Centro"
+        }
+      ],
+      "default": "start",
+      "display": "buttons"
+    },
+    {
+      "id": "scrim",
+      "type": "number",
+      "label": "Escurecer a capa (%)",
+      "group": "Layout",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "default": 35
+    }
+  ]
+}

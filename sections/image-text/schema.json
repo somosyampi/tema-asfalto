@@ -1,0 +1,190 @@
+{
+  "name": "Imagem com texto",
+  "icon": "text-banners",
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "search",
+    "page"
+  ],
+  "settings": [
+    {
+      "id": "banners",
+      "type": "banners",
+      "label": "Imagens",
+      "help": "Com duas, elas aparecem lado a lado, desencontradas.",
+      "max": 2
+    },
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo",
+      "group": "Textos",
+      "default": "A marca"
+    },
+    {
+      "id": "title",
+      "type": "textarea",
+      "label": "Título",
+      "help": "Cada linha do texto é uma linha do título.",
+      "group": "Textos",
+      "default": "Feito por quem\nvive a rua"
+    },
+    {
+      "id": "text",
+      "type": "richtext",
+      "label": "Texto",
+      "group": "Textos",
+      "default": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "Conte aqui a história da sua marca: de onde vem, o que inspira cada coleção e por que suas peças são diferentes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cta_label",
+      "type": "text",
+      "label": "Botão: texto",
+      "help": "Vazio, o botão não aparece.",
+      "group": "Botões",
+      "default": "Conheça a marca"
+    },
+    {
+      "id": "cta_link",
+      "type": "url",
+      "label": "Botão: link",
+      "group": "Botões",
+      "default": "/"
+    },
+    {
+      "id": "media",
+      "type": "select",
+      "label": "Largura da imagem",
+      "group": "Layout",
+      "options": [
+        {
+          "value": "half",
+          "label": "Metade"
+        },
+        {
+          "value": "wide",
+          "label": "Dois terços"
+        }
+      ],
+      "default": "half",
+      "display": "buttons"
+    },
+    {
+      "id": "flip",
+      "type": "boolean",
+      "label": "Imagem à direita",
+      "group": "Layout",
+      "default": false
+    },
+    {
+      "id": "align",
+      "type": "select",
+      "label": "Alinhamento vertical",
+      "group": "Layout",
+      "options": [
+        {
+          "value": "start",
+          "label": "Topo"
+        },
+        {
+          "value": "center",
+          "label": "Centro"
+        },
+        {
+          "value": "end",
+          "label": "Base"
+        }
+      ],
+      "default": "center",
+      "display": "buttons"
+    },
+    {
+      "id": "tone",
+      "type": "select",
+      "label": "Cores",
+      "help": "Acento e invertidas usam as cores do tema; personalizadas, as duas abaixo.",
+      "group": "Cores",
+      "options": [
+        {
+          "value": "default",
+          "label": "As da página"
+        },
+        {
+          "value": "surface",
+          "label": "Superfície"
+        },
+        {
+          "value": "accent",
+          "label": "Acento"
+        },
+        {
+          "value": "invert",
+          "label": "Invertidas"
+        },
+        {
+          "value": "custom",
+          "label": "Personalizadas"
+        }
+      ],
+      "default": "default",
+      "display": "dropdown"
+    },
+    {
+      "id": "background_color",
+      "type": "color",
+      "label": "Fundo",
+      "group": "Cores",
+      "visible_if": {
+        "tone": "custom"
+      },
+      "default": "#0b0b0b"
+    },
+    {
+      "id": "text_color",
+      "type": "color",
+      "label": "Texto",
+      "group": "Cores",
+      "visible_if": {
+        "tone": "custom"
+      },
+      "default": "#ffffff"
+    },
+    {
+      "id": "spacing",
+      "type": "select",
+      "label": "Espaço em volta",
+      "group": "Layout",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "normal",
+      "display": "buttons"
+    }
+  ]
+}

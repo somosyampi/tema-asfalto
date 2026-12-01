@@ -1,0 +1,125 @@
+{
+  "name": "Produto",
+  "icon": "shirt",
+  "pages": [
+    "product"
+  ],
+  "static": true,
+  "settings": [
+    {
+      "id": "show_breadcrumbs",
+      "type": "boolean",
+      "label": "Trilha de navegação",
+      "group": "Informações",
+      "default": true
+    },
+    {
+      "id": "show_brand",
+      "type": "boolean",
+      "label": "Marca",
+      "group": "Informações",
+      "default": true
+    },
+    {
+      "id": "show_ratings",
+      "type": "boolean",
+      "label": "Nota das avaliações",
+      "help": "Nos produtos que têm avaliações.",
+      "group": "Informações",
+      "default": true
+    },
+    {
+      "id": "show_installments",
+      "type": "boolean",
+      "label": "Parcelas",
+      "group": "Informações",
+      "default": true
+    },
+    {
+      "id": "show_warranty",
+      "type": "boolean",
+      "label": "Garantia",
+      "group": "Informações",
+      "default": true
+    },
+    {
+      "id": "add_label",
+      "type": "text",
+      "label": "Texto do botão de compra",
+      "group": "Compra",
+      "placeholder": "Adicionar à sacola",
+      "default": "Adicionar à sacola"
+    },
+    {
+      "id": "low_stock",
+      "type": "number",
+      "label": "Aviso de últimas peças",
+      "help": "Com até quantas unidades o produto avisa que está acabando; 0 desliga o aviso.",
+      "group": "Compra",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "id": "perks",
+      "type": "textarea",
+      "label": "Garantias perto do botão",
+      "help": "Uma por linha.",
+      "group": "Compra",
+      "default": "Envio em até 24 horas úteis\nTroca grátis em 30 dias\nCompra 100% segura"
+    },
+    {
+      "id": "size_label",
+      "type": "text",
+      "label": "Link da tabela de medidas: texto",
+      "group": "Compra",
+      "default": "Tabela de medidas"
+    },
+    {
+      "id": "size_link",
+      "type": "url",
+      "label": "Link da tabela de medidas",
+      "help": "Uma página de atendimento, como /atendimento/tabela-de-medidas. Vazio, o link não aparece.",
+      "group": "Compra"
+    },
+    {
+      "id": "show_kits",
+      "type": "boolean",
+      "label": "Kits",
+      "help": "Nos produtos que fazem parte de um kit.",
+      "group": "Conteúdo",
+      "default": true
+    },
+    {
+      "id": "show_video",
+      "type": "boolean",
+      "label": "Vídeo do produto",
+      "help": "Nos produtos com vídeo cadastrado.",
+      "group": "Conteúdo",
+      "default": true
+    },
+    {
+      "id": "description_open",
+      "type": "boolean",
+      "label": "Descrição aberta",
+      "group": "Conteúdo",
+      "default": true
+    },
+    {
+      "id": "show_specifications",
+      "type": "boolean",
+      "label": "Detalhes",
+      "help": "Nos produtos com especificações cadastradas.",
+      "group": "Conteúdo",
+      "default": true
+    },
+    {
+      "id": "show_shipping",
+      "type": "boolean",
+      "label": "Entrega e trocas",
+      "group": "Conteúdo",
+      "default": true
+    }
+  ]
+}

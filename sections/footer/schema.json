@@ -1,0 +1,95 @@
+{
+  "name": "Rodapé",
+  "icon": "footer",
+  "pages": [],
+  "groups": [
+    "footer"
+  ],
+  "static": true,
+  "settings": [
+    {
+      "id": "text",
+      "type": "richtext",
+      "label": "Texto sobre a loja",
+      "help": "Nos estilos de rodapé Marca gigante e Colunas. Vazio, vale a descrição da loja."
+    },
+    {
+      "id": "wordmark_text",
+      "type": "text",
+      "label": "Texto da marca gigante",
+      "help": "No estilo de rodapé Marca gigante, das configurações do tema. Vazio, vale o nome da loja.",
+      "group": "Marca"
+    },
+    {
+      "id": "payments",
+      "type": "boolean",
+      "label": "Formas de pagamento",
+      "group": "Conteúdo",
+      "default": true
+    },
+    {
+      "id": "whatsapp",
+      "type": "boolean",
+      "label": "WhatsApp",
+      "help": "Os contatos e as redes vêm dos dados da loja.",
+      "group": "Contato",
+      "default": true
+    },
+    {
+      "id": "phone",
+      "type": "boolean",
+      "label": "Telefone",
+      "group": "Contato",
+      "default": false
+    },
+    {
+      "id": "email",
+      "type": "boolean",
+      "label": "E-mail",
+      "group": "Contato",
+      "default": true
+    },
+    {
+      "id": "instagram",
+      "type": "boolean",
+      "label": "Instagram",
+      "group": "Redes sociais",
+      "default": true
+    },
+    {
+      "id": "tiktok",
+      "type": "boolean",
+      "label": "TikTok",
+      "group": "Redes sociais",
+      "default": true
+    },
+    {
+      "id": "youtube",
+      "type": "boolean",
+      "label": "YouTube",
+      "group": "Redes sociais",
+      "default": true
+    },
+    {
+      "id": "facebook",
+      "type": "boolean",
+      "label": "Facebook",
+      "group": "Redes sociais",
+      "default": true
+    },
+    {
+      "id": "twitter",
+      "type": "boolean",
+      "label": "X (Twitter)",
+      "group": "Redes sociais",
+      "default": true
+    },
+    {
+      "id": "pinterest",
+      "type": "boolean",
+      "label": "Pinterest",
+      "group": "Redes sociais",
+      "default": false
+    }
+  ]
+}

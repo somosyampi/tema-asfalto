@@ -1,0 +1,192 @@
+{
+  "name": "Depoimentos",
+  "icon": "stars",
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "search",
+    "page"
+  ],
+  "settings": [
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo",
+      "group": "Textos",
+      "default": "Na voz de quem usa"
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Título",
+      "group": "Textos",
+      "default": "Quem compra, volta"
+    },
+    {
+      "id": "items",
+      "type": "list",
+      "label": "Depoimentos escritos",
+      "max": 12,
+      "fields": [
+        {
+          "id": "name",
+          "type": "text",
+          "label": "Nome"
+        },
+        {
+          "id": "detail",
+          "type": "text",
+          "label": "Detalhe",
+          "help": "Como @perfil, cidade ou o produto comprado."
+        },
+        {
+          "id": "text",
+          "type": "textarea",
+          "label": "Depoimento"
+        },
+        {
+          "id": "rating",
+          "type": "select",
+          "label": "Nota",
+          "options": [
+            {
+              "value": 5,
+              "label": "5"
+            },
+            {
+              "value": 4,
+              "label": "4"
+            },
+            {
+              "value": 3,
+              "label": "3"
+            },
+            {
+              "value": 2,
+              "label": "2"
+            },
+            {
+              "value": 1,
+              "label": "1"
+            }
+          ],
+          "default": 5,
+          "display": "buttons"
+        }
+      ]
+    },
+    {
+      "id": "reviews",
+      "type": "reviews",
+      "label": "Avaliações da loja",
+      "help": "Aparecem depois dos depoimentos escritos.",
+      "max": 12
+    },
+    {
+      "id": "layout",
+      "type": "select",
+      "label": "Formato",
+      "group": "Layout",
+      "options": [
+        {
+          "value": "grid",
+          "label": "Grade"
+        },
+        {
+          "value": "slider",
+          "label": "Carrossel"
+        }
+      ],
+      "default": "slider",
+      "display": "buttons"
+    },
+    {
+      "id": "visible",
+      "type": "number",
+      "label": "Visíveis por vez no computador",
+      "group": "Layout",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "id": "tone",
+      "type": "select",
+      "label": "Cores",
+      "help": "Acento e invertidas usam as cores do tema; personalizadas, as duas abaixo.",
+      "group": "Cores",
+      "options": [
+        {
+          "value": "default",
+          "label": "As da página"
+        },
+        {
+          "value": "surface",
+          "label": "Superfície"
+        },
+        {
+          "value": "accent",
+          "label": "Acento"
+        },
+        {
+          "value": "invert",
+          "label": "Invertidas"
+        },
+        {
+          "value": "custom",
+          "label": "Personalizadas"
+        }
+      ],
+      "default": "default",
+      "display": "dropdown"
+    },
+    {
+      "id": "background_color",
+      "type": "color",
+      "label": "Fundo",
+      "group": "Cores",
+      "visible_if": {
+        "tone": "custom"
+      },
+      "default": "#0b0b0b"
+    },
+    {
+      "id": "text_color",
+      "type": "color",
+      "label": "Texto",
+      "group": "Cores",
+      "visible_if": {
+        "tone": "custom"
+      },
+      "default": "#ffffff"
+    },
+    {
+      "id": "spacing",
+      "type": "select",
+      "label": "Espaço em volta",
+      "group": "Layout",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "normal",
+      "display": "buttons"
+    }
+  ]
+}

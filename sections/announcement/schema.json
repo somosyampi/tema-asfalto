@@ -1,0 +1,61 @@
+{
+  "name": "Barra de aviso",
+  "icon": "megaphone",
+  "pages": [],
+  "groups": [
+    "header"
+  ],
+  "limit": 1,
+  "settings": [
+    {
+      "id": "messages",
+      "type": "textarea",
+      "label": "Mensagens",
+      "help": "Uma por linha. Vazio, mostra as condições de pagamento da loja.",
+      "placeholder": "Frete grátis acima de R$ 299",
+      "default": ""
+    },
+    {
+      "id": "link",
+      "type": "url",
+      "label": "Link"
+    },
+    {
+      "id": "moving",
+      "type": "boolean",
+      "label": "Em movimento",
+      "help": "As mensagens correm pela barra. Quem pede menos movimento no sistema vê a barra parada.",
+      "default": true
+    },
+    {
+      "id": "speed",
+      "type": "select",
+      "label": "Velocidade",
+      "visible_if": {
+        "moving": true
+      },
+      "options": [
+        {
+          "value": "1.6",
+          "label": "Lenta"
+        },
+        {
+          "value": "1",
+          "label": "Normal"
+        },
+        {
+          "value": "0.6",
+          "label": "Rápida"
+        }
+      ],
+      "default": "1",
+      "display": "buttons"
+    },
+    {
+      "id": "only_home",
+      "type": "boolean",
+      "label": "Só na página inicial",
+      "default": false
+    }
+  ]
+}
