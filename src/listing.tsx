@@ -39,7 +39,10 @@ export function ListingView({ store, listing, settings, global, empty, after }: 
   const trail: Crumb[] = found?.parent ? [{ name: found.parent.name, href: `/${found.parent.slug}` }] : []
   const sorts: [Sort | undefined, string][] = [[undefined, 'Destaques'], ...ORDER.filter((sort) => settings[`sort_${sort}`] !== false).map((sort): [Sort, string] => [sort, SORTS[sort]])]
   const filters = String(global.listing_filters ?? 'drawer')
-  const shown = filters === 'hidden' ? [] : facets
+  const shown =
+    filters === 'hidden'
+      ? []
+      : facets.filter(({ param }) => (settings.filter_brands || !param.startsWith('brand')) && (settings.filter_categories || !param.startsWith('categor')))
   const filtering = Object.values(state.filters ?? {}).flat().length
   const options: CardOptions = cardOptions(global, { sizes: `(min-width: 1100px) ${Math.round(80 / settings.columns)}vw, (min-width: 700px) 32vw, ${Math.round(96 / settings.columns_mobile)}vw` })
 
@@ -86,7 +89,16 @@ export function ListingView({ store, listing, settings, global, empty, after }: 
       </div>
 
       <div className="listing-body">
-        <Filters facets={shown} state={state} base={base} extra={extra} total={total} labels={LABELS} />
+        <Filters
+          facets={shown}
+          state={state}
+          base={base}
+          extra={extra}
+          total={total}
+          open={settings.filters_open === 'all' ? undefined : Number(settings.filters_open)}
+          exclusive={settings.filters_exclusive}
+          labels={LABELS}
+        />
 
         <div className="listing-results">
           {products.length > 0 ? <Grid products={products} options={options} eager={4} /> : <p className="empty">{empty || 'Nenhum produto encontrado.'}</p>}

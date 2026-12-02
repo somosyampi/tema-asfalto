@@ -3860,6 +3860,10 @@ button.gallery-main:enabled {
   font-weight: 600;
 }
 
+.cashback-from {
+  color: var(--muted);
+}
+
 .options {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(58px, 1fr));
@@ -3990,6 +3994,41 @@ button.gallery-main:enabled {
 
 .tiers button > :last-child {
   white-space: nowrap;
+}
+
+.spend-tiers {
+  display: grid;
+  gap: 8px;
+}
+
+.spend-tiers ul {
+  display: grid;
+  gap: 6px;
+}
+
+.spend-tiers li {
+  padding: 12px 14px;
+  border-radius: var(--round);
+  background: var(--surface);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+[data-tiers='cards'] .tiers ul {
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+}
+
+[data-tiers='cards'] .tiers button {
+  flex-direction: column;
+  gap: 6px;
+  justify-content: center;
+  height: 100%;
+  padding: 16px 10px;
+  text-align: center;
+}
+
+[data-tiers='cards'] .tiers button > :last-child {
+  white-space: normal;
 }
 
 .customizations {
@@ -4224,6 +4263,29 @@ button.gallery-main:enabled {
 
 .kit .button {
   width: 100%;
+}
+
+[data-kits='boxed'] .kit {
+  padding: clamp(18px, 2.4vw, 26px);
+  border: 2px solid var(--ink);
+  border-radius: var(--round);
+  background: var(--surface);
+}
+
+[data-kits='boxed'] .kit .pick-media {
+  background: var(--paper);
+}
+
+[data-kits='boxed'] .kit .button-ghost {
+  --fill: var(--button-bg);
+  --fill-ink: var(--button-ink);
+  --edge: var(--button-bg);
+}
+
+[data-kits='boxed'] .kit .button-ghost:hover {
+  --fill: var(--accent);
+  --fill-ink: var(--accent-ink);
+  --edge: var(--ink);
 }
 
 .accordion {
@@ -4461,6 +4523,11 @@ button.gallery-main:enabled {
 
 .combo + .combo {
   margin-top: 12px;
+}
+
+[data-combos='plain'] .combo {
+  padding-inline: 0;
+  border-inline: 0;
 }
 
 .combo-items {
@@ -5135,11 +5202,6 @@ button.gallery-main:enabled {
   border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
   color: color-mix(in srgb, currentColor 68%, transparent);
   font-size: 12px;
-}
-
-.footer-legal a {
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 @media (min-width: 900px) {
