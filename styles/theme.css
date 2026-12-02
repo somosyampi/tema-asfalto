@@ -5202,11 +5202,6 @@ button.gallery-main:enabled {
   font-size: 12px;
 }
 
-.footer-legal a {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 @media (min-width: 900px) {
   .footer-grid {
     grid-template-columns: minmax(0, 2fr) repeat(auto-fit, minmax(150px, 1fr));

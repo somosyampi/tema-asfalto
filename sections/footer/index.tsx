@@ -60,16 +60,9 @@ export default function Footer({ settings, store, model }: Props) {
       ))}
     </ul>
   )
-  const bottom = (
+  const bottom = legal && (
     <div className="footer-legal">
-      {legal && <p>{legal}</p>}
-      <p>
-        Vitrine construída com as{' '}
-        <a href="https://docs.yampi.com.br" rel="noopener">
-          APIs públicas da Yampi
-        </a>
-        .
-      </p>
+      <p>{legal}</p>
     </div>
   )
 
