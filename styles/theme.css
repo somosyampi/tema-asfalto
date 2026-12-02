@@ -3860,6 +3860,10 @@ button.gallery-main:enabled {
   font-weight: 600;
 }
 
+.cashback-from {
+  color: var(--muted);
+}
+
 .options {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(58px, 1fr));
