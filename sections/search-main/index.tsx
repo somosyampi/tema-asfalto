@@ -4,7 +4,8 @@ import type { Props } from '../../src/shared'
 
 export default function SearchMain({ settings, store, model }: Props) {
   const term = model.page === 'listing' ? (model.listing.extra?.q ?? '') : ''
-  const fill = (text: string | null) => (text ?? '').replaceAll('{busca}', term)
+  // Com uma função, o termo entra como está: numa string, o replaceAll leria "$&" e "$'" do termo como padrões.
+  const fill = (text: string | null) => (text ?? '').replaceAll('{busca}', () => term)
   const terms = model.page === 'search-empty' ? model.popular : model.page === 'listing' ? model.listing.popular : undefined
   const popular = settings.show_popular && <Popular title={settings.popular_title} terms={terms ?? []} />
 
