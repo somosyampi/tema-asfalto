@@ -51,6 +51,34 @@ arquivo, como trabalhar no tema.
 9. **Movimento é opcional.** Toda animação fica atrás de `prefers-reduced-motion: no-preference`, e a configuração
    global de animações as desliga.
 
+## Estilo do tema
+
+- **Segmento:** streetwear, sneakers e moda jovem que vende em drops: lançamento, edição limitada, ranking.
+- **Tom:** cru e urbano, de pôster e de rua: preto, branco e uma cor ácida, tudo grande e em caixa alta. Os
+  textos são curtos, diretos e com a urgência do lançamento ("Edição limitada, sem reposição. Quando acabar,
+  acabou.", "Você também vai curtir"); dizem drop, peça, sacola.
+- **Tipografia:** Anton nos títulos, condensada e pesada, em maiúsculas e com a linha apertada (94%), para caber
+  manchete grande; Space Grotesk no texto, uma grotesca de desenho técnico. A Unbounded, larga e redonda, é a dos
+  títulos do Neon. Rótulos em maiúsculas, um pouco espaçados.
+- **Cores:** `--paper` branco, `--ink` quase preto e um `--accent` ácido (verde-limão), que entra como fundo, com
+  `--accent-ink` por cima, nunca como texto sobre o branco. `--sale` laranja forte; cabeçalho e rodapé pretos e
+  aviso no acento. Cada seção escolhe o tom: página, superfície, acento, invertido ou personalizado.
+- **Formas e ritmo:** canto reto (`--radius` 0), bordas grossas de 2px e botão sólido, de contorno ou com sombra
+  dura (deslocada, sem desfoque). Página larga, de até 1600px, e ritmo denso: seções de 36 a 80px vezes
+  `density`. Faixas de texto em movimento e a contagem regressiva do drop dão a pulsação da página.
+- **Variações:** logo à esquerda ou no centro, menu na barra, abaixo dela ou num painel; sacola em gaveta, janela
+  ou sob o ícone; rodapé com a marca gigante, em colunas ou mínimo; card em bloco, contorno ou etiqueta de
+  preço, com a segunda foto ou zoom; galeria ao lado, embaixo ou em grade; filtros num painel, na lateral ou no
+  topo; banner principal com o texto na imagem, ao lado ou só a imagem; categorias em blocos, carrossel,
+  círculos, lista gigante ou etiquetas.
+- **Presets:** Ácido (o padrão), Concreto (cinza-cimento e laranja, Space Grotesk em negrito nos títulos, botão
+  de contorno, logo no centro, mais denso) e Neon (fundo quase preto, magenta e verde neon, Unbounded 800, botão
+  com sombra dura e cantos de 16px, card de etiqueta).
+- **Fotos:** contraste alto e luz dura: tênis e peças em flat lay ou no corpo, recortado no enquadramento;
+  concreto, asfalto, grade, muro. Sem rosto identificável nem logo de marca, nem no tênis.
+- **Evite:** pastel, serifa, sombra difusa, degradê, canto arredondado no padrão, muito respiro entre seções e
+  texto formal ou longo.
+
 ## Fontes
 
 Os `woff2` ficam em `public/fonts/`, com o hash do conteúdo no nome, e o `@font-face` em `styles/fonts.css`,
