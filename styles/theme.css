@@ -3996,6 +3996,23 @@ button.gallery-main:enabled {
   white-space: nowrap;
 }
 
+[data-tiers='cards'] .tiers ul {
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+}
+
+[data-tiers='cards'] .tiers button {
+  flex-direction: column;
+  gap: 6px;
+  justify-content: center;
+  height: 100%;
+  padding: 16px 10px;
+  text-align: center;
+}
+
+[data-tiers='cards'] .tiers button > :last-child {
+  white-space: normal;
+}
+
 .customizations {
   margin: 0;
   padding: 0;
@@ -4228,6 +4245,28 @@ button.gallery-main:enabled {
 
 .kit .button {
   width: 100%;
+}
+
+[data-kits='boxed'] .kit {
+  padding: clamp(18px, 2.4vw, 26px);
+  border: 2px solid var(--ink);
+  background: var(--surface);
+}
+
+[data-kits='boxed'] .kit .pick-media {
+  background: var(--paper);
+}
+
+[data-kits='boxed'] .kit .button-ghost {
+  --fill: var(--button-bg);
+  --fill-ink: var(--button-ink);
+  --edge: var(--button-bg);
+}
+
+[data-kits='boxed'] .kit .button-ghost:hover {
+  --fill: var(--accent);
+  --fill-ink: var(--accent-ink);
+  --edge: var(--ink);
 }
 
 .accordion {
@@ -4465,6 +4504,11 @@ button.gallery-main:enabled {
 
 .combo + .combo {
   margin-top: 12px;
+}
+
+[data-combos='plain'] .combo {
+  padding-inline: 0;
+  border-inline: 0;
 }
 
 .combo-items {
