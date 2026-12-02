@@ -4008,6 +4008,7 @@ button.gallery-main:enabled {
 
 .spend-tiers li {
   padding: 12px 14px;
+  border-radius: var(--round);
   background: var(--surface);
   font-size: 15px;
   font-weight: 700;
@@ -4267,6 +4268,7 @@ button.gallery-main:enabled {
 [data-kits='boxed'] .kit {
   padding: clamp(18px, 2.4vw, 26px);
   border: 2px solid var(--ink);
+  border-radius: var(--round);
   background: var(--surface);
 }
 
