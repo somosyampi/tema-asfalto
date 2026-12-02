@@ -111,5 +111,5 @@ com uma fonte substituta de métricas ajustadas. Uma fonte nova entra também na
 
 ## Pull requests
 
-- Toda mudança entra por branch e pull request, com a label `headless-store`. O merge fica com quem revisa.
+- Toda mudança entra por branch e pull request. O merge fica com quem revisa.
 - A descrição é curta, em português: o que muda, por quê, o que quem usa precisa trocar e como foi conferido.
