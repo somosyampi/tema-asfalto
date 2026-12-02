@@ -830,7 +830,7 @@
     "id": "listing_filters",
     "type": "select",
     "label": "Filtros",
-    "help": "Nas categorias, coleções, promoções e buscas que têm filtros. No celular, os filtros abrem sempre num painel.",
+    "help": "Nas categorias, coleções, promoções e buscas. Os filtros vêm do cadastro dos produtos: a marca, as categorias e os filtros de cada produto, como cor e acabamento. No celular, abrem sempre num painel.",
     "options": [
       {
         "value": "drawer",
