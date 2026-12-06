@@ -52,6 +52,28 @@ arquivo, como trabalhar no tema.
 9. **Movimento é opcional.** Toda animação fica atrás de `prefers-reduced-motion: no-preference`, e a configuração
    global de animações as desliga.
 
+## Landing pages
+
+A landing page é a página de venda de um produto, em `/pages/{slug}`. O documento dela é da loja, e o tema só a
+desenha.
+
+- `templates/landing.json`: a composição com que uma landing page nova começa (contagem regressiva, compra,
+  garantias, imagem e texto, avaliações e perguntas frequentes), sem seção fixa.
+- `sections/kit-*/`: as 8 seções do kit de conversão (`kit-offer`, `kit-countdown`, `kit-visitors`,
+  `kit-combos`, `kit-reviews`, `kit-guarantees`, `kit-faq` e `kit-story`). Cada uma desenha só com
+  `model.page === 'landing'` e leva só o `index.tsx`: o schema vem do núcleo, e o build recusa o tema se faltar
+  alguma.
+- A compra (`LandingOffer`), a contagem regressiva (`LandingCountdown`) e as pessoas na loja (`LandingVisitors`)
+  são ilhas registradas no `src/client.tsx`. A compra recebe só os campos do produto que usa e aproveita o
+  invólucro e o tamanho das fotos da página de produto (`sections/product-main/`). O botão do kit diz "Adicionar
+  kit à sacola" (`addKit`, `KIT_LABELS`, da página de produto), com a palavra "sacola" do tema.
+- O CSS das classes `landing-*` fica no fim do `styles/theme.css`, com os tokens do tema. A contagem regressiva
+  é uma faixa na cor de destaque. Os ícones `shield` e `check` das garantias estão no `src/icons.ts`.
+- Têm `landing` em `pages` as seções de conteúdo que só leem os próprios campos: `banners`, `callout`,
+  `carousel`, `faq`, `image-text`, `marquee`, `perks`, `testimonials`, `text`, `video` e `video-wide`. As outras
+  (`categories`, `drop`, `featured`, `hero`, `lookbook`, `ranking` e `shelf`) ficaram de fora: listam outros
+  produtos, levam para outras páginas da loja ou servem só à página inicial.
+
 ## Estilo do tema
 
 - **Segmento:** streetwear, sneakers e moda jovem que vende em drops: lançamento, edição limitada, ranking.
