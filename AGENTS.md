@@ -14,6 +14,7 @@ arquivo, como trabalhar no tema.
 - `sections/<nome>/`: o `schema.json`, que é o que o editor mostra, e o `index.tsx`, com o HTML da seção, que
   recebe as `SectionProps` do núcleo. Toda seção tem o seu `index.tsx`, inclusive cabeçalho, rodapé, vitrine e
   produto.
+  As do kit de conversão da landing page (`kit-*`) levam só o `index.tsx`: o schema delas vem do núcleo.
 - `templates/` e `groups/`: as seções iniciais de cada página, o cabeçalho e o rodapé.
 - `src/`: o Worker (`index.tsx`), a montagem da página (`page.tsx`), o card e a grade de produtos (`card.tsx`),
   a vitrine com filtros e ordenação (`listing.tsx`), a ilha da contagem regressiva (`countdown.tsx`) e a conta
