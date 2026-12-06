@@ -47,7 +47,7 @@ export function ListingView({ store, listing, settings, global, empty, after }: 
   const options: CardOptions = cardOptions(global, { sizes: `(min-width: 1100px) ${Math.round(80 / settings.columns)}vw, (min-width: 700px) 32vw, ${Math.round(96 / settings.columns_mobile)}vw` })
 
   return (
-    <div
+    <div data-yampi-listing=""
       className="listing"
       data-align={settings.title_align}
       data-filters={shown.length ? filters : undefined}
