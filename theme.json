@@ -1,6 +1,6 @@
 {
   "name": "Asfalto",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "model": 2,
   "hosts": {
     "frame": [
@@ -22,8 +22,37 @@
       "Cards com segunda foto, selos de novidade e compra rápida",
       "Leve e rápido: JavaScript só onde o HTML não resolve"
     ],
+    "segments": [
+      "moda",
+      "esporte"
+    ],
+    "features": [
+      "mega-menu",
+      "contagem-regressiva",
+      "lookbook",
+      "ranking",
+      "tela-cheia",
+      "cabecalho-fixo",
+      "segunda-foto",
+      "perguntas-frequentes",
+      "filtros-sem-recarregar",
+      "busca-com-sugestoes",
+      "compra-rapida",
+      "formatos-de-carrinho",
+      "layouts-de-galeria",
+      "barra-de-compra-fixa",
+      "video-do-produto",
+      "cashback",
+      "preco-por-quantidade",
+      "compre-junto",
+      "avaliacoes-e-perguntas",
+      "estoque-baixo",
+      "depoimentos",
+      "landing-pages",
+      "estilos-prontos"
+    ],
     "changes": [
-      "Botões de variação com nomes longos, como cores, crescem com o nome e não encostam mais um no outro"
+      "O catálogo de temas mostra os segmentos e os recursos do tema, para quem procura um tema filtrar por eles"
     ],
     "demo": "https://tema-asfalto.yampi-store.com",
     "images": [

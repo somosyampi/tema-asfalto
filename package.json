@@ -1,6 +1,6 @@
 {
   "name": "tema-asfalto",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "description": "O Asfalto, tema da Yampi para lojas de streetwear e lançamentos.",
   "license": "MIT",
   "private": true,
@@ -15,9 +15,9 @@
     "react-dom": "19.3.0"
   },
   "peerDependencies": {
-    "@yampi/storefront-core": "^0.21.0"
+    "@yampi/storefront-core": "^0.22.0"
   },
   "devDependencies": {
-    "@yampi/storefront-core": "github:somosyampi/storefront-core#v0.21.0"
+    "@yampi/storefront-core": "github:somosyampi/storefront-core#v0.22.0"
   }
 }
