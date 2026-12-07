@@ -3865,8 +3865,8 @@ button.gallery-main:enabled {
 }
 
 .options {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(58px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 6px;
   margin: 4px 0 0;
   padding: 0;
@@ -3883,6 +3883,7 @@ button.gallery-main:enabled {
 }
 
 .options button {
+  min-width: 58px;
   min-height: 52px;
   padding: 0 10px;
   border: 2px solid var(--line);
