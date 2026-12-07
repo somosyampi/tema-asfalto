@@ -5758,3 +5758,73 @@ main[data-width='full'] :is(.banners, .carousel) {
 main[data-width='full'] .carousel .head {
   padding-inline: var(--shell);
 }
+
+.specs {
+  margin: 0;
+  font-size: 14px;
+}
+
+.specs div {
+  display: grid;
+  grid-template-columns: minmax(110px, 40%) minmax(0, 1fr);
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.specs dt {
+  color: var(--muted);
+}
+
+.specs dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.specs-note {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.spec-chips {
+  padding-top: 16px;
+  border-top: 2px solid var(--ink);
+}
+
+.spec-chips h2 {
+  margin-bottom: 12px;
+  font: 700 calc(var(--label-size, 12) * 1px) / 1.3 var(--label-font, var(--sans));
+  letter-spacing: calc(var(--label-tracking, 8) * 0.01em);
+  text-transform: var(--label-case, uppercase);
+}
+
+.spec-chips .specs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 6px;
+}
+
+.spec-chips .specs div {
+  display: grid;
+  grid-template-columns: none;
+  align-content: start;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 2px solid var(--ink);
+}
+
+.spec-chips .specs dt {
+  font: 700 calc(var(--label-size, 12) * 1px) / 1.3 var(--label-font, var(--sans));
+  letter-spacing: calc(var(--label-tracking, 8) * 0.01em);
+  text-transform: var(--label-case, uppercase);
+}
+
+.spec-chips .specs dd {
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+.accordion .specs {
+  margin-bottom: 20px;
+}
