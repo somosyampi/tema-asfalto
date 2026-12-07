@@ -274,6 +274,25 @@
       "help": "Em destaque: num bloco na cor de superfície, com borda grossa e o botão cheio."
     },
     {
+      "id": "info_layout",
+      "type": "select",
+      "label": "Descrição e detalhes",
+      "group": "Conteúdo",
+      "default": "chips",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "chips",
+          "label": "Abas e chips"
+        },
+        {
+          "value": "panels",
+          "label": "Abas ou sanfonas"
+        }
+      ],
+      "help": "Abas e chips: as especificações em blocos à vista e o resto em abas. Abas ou sanfonas: como em Informações do produto, nas configurações."
+    },
+    {
       "id": "show_video",
       "type": "boolean",
       "label": "Vídeo do produto",

@@ -8,6 +8,7 @@ import { toRoute } from '@yampi/store-components/lib/routes'
 import { productSchema } from '@yampi/store-components/lib/schema'
 import { ProductView } from '@yampi/store-components/product-view'
 import { Prose } from '@yampi/store-components/prose'
+import { Specs } from '@yampi/store-components/specs'
 import { SpendTiers } from '@yampi/store-components/spend-tiers'
 import { Video } from '@yampi/store-components/video'
 import { Fragment, type CSSProperties, type ReactNode } from 'react'
@@ -73,9 +74,10 @@ export default function ProductMain({ settings, store, model }: Props) {
   // A grade mostra as fotos do produto; quando uma variação tem fotos próprias, vale a galeria da ProductView, que as troca.
   const chosen = String(model.settings.product_gallery ?? 'side')
   const gallery = chosen === 'grid' && product.skus.some((sku) => sku.images.data.length > 0) ? 'side' : chosen
+  const chips = settings.info_layout !== 'panels' && settings.show_specifications ? product.specifications : null
   const panels: Panel[] = [
     ...(product.description ? [{ id: 'descricao', title: 'Descrição', open: settings.description_open, content: <Prose html={product.description} /> }] : []),
-    ...(settings.show_specifications && product.specifications ? [{ id: 'detalhes', title: 'Detalhes', content: <Prose html={product.specifications} /> }] : []),
+    ...(settings.show_specifications && product.specifications && !chips ? [{ id: 'detalhes', title: 'Detalhes', content: <Specs html={product.specifications} /> }] : []),
     ...(settings.show_shipping
       ? [
           {
@@ -164,7 +166,13 @@ export default function ProductMain({ settings, store, model }: Props) {
         {settings.show_spend && product.spend && <SpendTiers tiers={product.spend} labels={{ ...(settings.spend_title && { title: settings.spend_title }), note: settings.spend_note }} />}
         {settings.show_kits && product.kits.map((kit) => <KitOffer key={kit.id} kit={kit} labels={settings.kits_title ? { ...KIT_LABELS, eyebrow: settings.kits_title } : KIT_LABELS} />)}
         {settings.show_video && product.video && <Video url={product.video} title={`Vídeo de ${product.name}`} sizes={PHOTO_SIZES} />}
-        {model.settings.product_info === 'tabs' && panels.length > 1 ? (
+        {chips && (
+          <section className="spec-chips" aria-labelledby="detalhes">
+            <h2 id="detalhes">Detalhes</h2>
+            <Specs html={chips} />
+          </section>
+        )}
+        {(settings.info_layout !== 'panels' || model.settings.product_info === 'tabs') && panels.length > 1 ? (
           <InfoTabs panels={panels} />
         ) : (
           panels.map((panel) => (
