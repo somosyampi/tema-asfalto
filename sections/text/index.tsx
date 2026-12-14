@@ -1,5 +1,5 @@
-import { Prose } from '@yampi/store-components/prose'
-import { RichText } from '@yampi/store-components/rich-text'
+import { Prose } from '@useyampi/store-components/prose'
+import { RichText } from '@useyampi/store-components/rich-text'
 import { action, Buttons, frame, type Props } from '../../src/shared'
 
 export default function Text({ settings, store }: Props) {

@@ -1,9 +1,9 @@
-import { CartProvider } from '@yampi/store-components/cart'
-import { CookieNotice } from '@yampi/store-components/cookie-notice'
-import type { RichText } from '@yampi/store-components/lib/rich-text'
-import type { Model, SectionModel } from '@yampi/storefront-core/model'
-import { sections as registry } from '@yampi/storefront-core/sections'
-import type { GroupKind, Values } from '@yampi/storefront-core/theme'
+import { CartProvider } from '@useyampi/store-components/cart'
+import { CookieNotice } from '@useyampi/store-components/cookie-notice'
+import type { RichText } from '@useyampi/store-components/lib/rich-text'
+import type { Model, SectionModel } from '@useyampi/storefront-core/model'
+import { sections as registry } from '@useyampi/storefront-core/sections'
+import type { GroupKind, Values } from '@useyampi/storefront-core/theme'
 
 const CART_LABELS = { title: 'Sacola', close: 'Fechar sacola', empty: 'Sua sacola está vazia.', failed: 'Não foi possível atualizar a sacola. Tente novamente.', checkout: 'Finalizar compra' }
 

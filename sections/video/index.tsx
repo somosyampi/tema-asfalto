@@ -1,4 +1,4 @@
-import { Video } from '@yampi/store-components/video'
+import { Video } from '@useyampi/store-components/video'
 import { EXAMPLE_IMAGE, frame, Head, Hint, type Props } from '../../src/shared'
 
 export default function VideoSection({ settings, preview }: Props) {
