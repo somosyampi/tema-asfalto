@@ -56,7 +56,7 @@ As três têm a licença SIL Open Font License 1.1. A página só baixa as fonte
 - `templates/` e `groups/`: as seções iniciais de cada página, o cabeçalho e o rodapé.
 - `src/`, `styles/` e `public/`: o código que as seções dividem, o CSS e os arquivos estáticos.
 
-O build é o do núcleo, [`@yampi/storefront-core`](https://github.com/somosyampi/storefront-core):
+O build é o do núcleo, [`@useyampi/storefront-core`](https://github.com/somosyampi/storefront-core):
 `npm install` e `npm run build`. Os componentes de compra vêm do
 [store-components](https://github.com/somosyampi/store-components). O [AGENTS.md](AGENTS.md) diz como
 trabalhar no tema.

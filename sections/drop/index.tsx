@@ -1,4 +1,4 @@
-import type { Banner } from '@yampi/store-components/lib/home'
+import type { Banner } from '@useyampi/store-components/lib/home'
 import { Countdown } from '../../src/countdown'
 import { action, Art, Buttons, exampleBanner, frame, Hint, lines, Linked, type Props } from '../../src/shared'
 import { dropTime } from '../../src/time'

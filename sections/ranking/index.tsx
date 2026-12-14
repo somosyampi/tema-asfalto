@@ -1,5 +1,5 @@
-import { Price } from '@yampi/store-components/price'
-import type { CollectionValue } from '@yampi/storefront-core/model'
+import { Price } from '@useyampi/store-components/price'
+import type { CollectionValue } from '@useyampi/storefront-core/model'
 import { Card, CardExamples, cardOptions } from '../../src/card'
 import { frame, Head, pad, type Props } from '../../src/shared'
 import Image from '../../src/shims/image'
